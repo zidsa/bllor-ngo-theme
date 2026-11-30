@@ -48,7 +48,7 @@
 
       link.on("pointerdown click", function () {
         var shared = text.replace(productUrl, function () {
-          return (window.productShareUrl || String)(productUrl);
+          return sharedProductUrl(productUrl);
         });
         share.search = "?text=" + encodeURIComponent(shared);
         link.attr("href", share.href);
@@ -107,10 +107,16 @@
       });
   });
 
+  function sharedProductUrl(productUrl) {
+    var pageUrl = window.location.origin + window.location.pathname;
+    var variantUrl = (window.productShareUrl || String)(pageUrl);
+    return variantUrl === pageUrl ? productUrl : variantUrl;
+  }
+
   $(document).on("click", "[data-copy-url]", function () {
     var url = $(this).attr("data-copy-url");
     navigator.clipboard.writeText(
-      $(this).closest("[data-share-variant]").length ? (window.productShareUrl || String)(url) : url
+      $(this).closest("[data-share-variant]").length ? sharedProductUrl(url) : url
     );
     if (window.bllorCart) window.bllorCart.toast(t("copied"));
   });
