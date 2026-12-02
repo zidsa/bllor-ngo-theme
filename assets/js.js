@@ -40,6 +40,21 @@
 
     initDonationWindows(document);
     initLicences(document);
+
+    $("[data-share-variant] a").each(function () {
+      var link = $(this);
+      var productUrl = link.closest("[data-share-variant]").attr("data-share-variant");
+      var share = new URL(link.attr("href"));
+      var text = share.searchParams.get("text");
+
+      link.on("pointerdown click", function () {
+        var shared = text.replace(productUrl, function () {
+          return sharedProductUrl(productUrl);
+        });
+        share.search = "?text=" + encodeURIComponent(shared);
+        link.attr("href", share.href);
+      });
+    });
   });
 
   window.bllorInitDonationWindows = initDonationWindows;
@@ -179,8 +194,17 @@
       });
   });
 
+  function sharedProductUrl(productUrl) {
+    var pageUrl = window.location.origin + window.location.pathname;
+    var variantUrl = (window.productShareUrl || String)(pageUrl);
+    return variantUrl === pageUrl ? productUrl : variantUrl;
+  }
+
   $(document).on("click", "[data-copy-url]", function () {
-    navigator.clipboard.writeText($(this).attr("data-copy-url"));
+    var url = $(this).attr("data-copy-url");
+    navigator.clipboard.writeText(
+      $(this).closest("[data-share-variant]").length ? sharedProductUrl(url) : url
+    );
     if (window.bllorCart) window.bllorCart.toast(t("copied"));
   });
 
