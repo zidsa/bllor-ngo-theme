@@ -52,8 +52,7 @@
     <link href="{{ 'jquery.toast.min.css' | asset_url }}" rel="stylesheet">
     {% block top_links %}{% endblock %}
     <link href="{{ 'style.css' | asset_url }}" rel="stylesheet">
-    {% set donation_css = 'donation-ui.css' | asset_url %}
-    <link href="{{ donation_css }}{{ '&' if '?' in donation_css else '?' }}rev=ncnp-card-2" rel="stylesheet">
+    <link href="{{ ('donation-ui.css?v=' ~ store.theme.version ~ '-ncnp-card-2') | asset_url }}" rel="stylesheet">
     {% if is_rtl %}
         <link href="{{ 'rtl.css' | asset_url }}" rel="stylesheet">
     {% endif %}
@@ -103,8 +102,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.2.3/js/bootstrap.bundle.min.js"></script>
 <script src="{{ 'jquery.toast.min.js' | asset_url }}"></script>
 <script src="{{ 'cart.js' | asset_url }}"></script>
-{% set theme_js = 'js.js' | asset_url %}
-<script src="{{ theme_js }}{{ '&' if '?' in theme_js else '?' }}rev=ncnp-card-2"></script>
+<script src="{{ ('js.js?v=' ~ store.theme.version ~ '-ncnp-card-2') | asset_url }}"></script>
 
 {% vitrin_body %}
 
