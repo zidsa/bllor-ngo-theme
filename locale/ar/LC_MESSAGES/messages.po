@@ -81,6 +81,9 @@ msgstr "مبلغ التبرع"
 msgid "Donations cart"
 msgstr "سلة التبرعات"
 
+msgid "Enter donation amount"
+msgstr "أدخل مبلغ التبرع"
+
 msgid "Edit gift details"
 msgstr "تعديل بيانات الإهداء"
 

@@ -163,8 +163,8 @@
           "id": "money",
           "type": "fieldset",
           "label": {
-            "ar": "المبالغ المتاحة",
-            "en": "Available amounts"
+            "ar": "المبالغ المتاحة (حتى حفظ إعدادات فرص التبرع)",
+            "en": "Available amounts (until Donation Opportunity Settings are saved)"
           },
           "expandable": true,
           "settings": [
