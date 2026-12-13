@@ -141,9 +141,36 @@
     var today = riyadhToday();
     $(root || document).find("[data-ncnp-licence]").each(function () {
       var end = String($(this).attr("data-end") || "").slice(0, 10);
-      if (/^\d{4}-\d{2}-\d{2}$/.test(end) && today > end) $(this).remove();
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(end)) return;
+      if (today > end) {
+        $(this).remove();
+        return;
+      }
+      var time = this.querySelector("time");
+      if (time) {
+        time.textContent = new Date(end).toLocaleDateString(rtl ? "ar-EG-u-nu-latn" : "en-GB", {
+          day: "numeric", month: "long", year: "numeric", timeZone: "UTC"
+        });
+      }
     });
   }
+
+  $(document).on("click", "[data-ncnp-copy]", async function () {
+    var number = this.closest("[data-ncnp-licence]").querySelector("[data-ncnp-number]");
+    var label = this.querySelector("span");
+    var original = label.textContent;
+    this.disabled = true;
+    try {
+      await navigator.clipboard.writeText(number.textContent);
+      label.textContent = this.dataset.success;
+    } catch (error) {
+      label.textContent = this.dataset.failure;
+    }
+    setTimeout(() => {
+      label.textContent = original;
+      this.disabled = false;
+    }, 1600);
+  });
 
   $(document).on("mouseup", function (e) {
     var form = $(".block-search-form");
