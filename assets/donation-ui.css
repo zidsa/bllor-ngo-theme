@@ -597,8 +597,6 @@
    Green is the "verified" signal and stays fixed. */
 .ncnp-licence {
   --ncnp-green: #2f8a57;
-  --ncnp-green-bg: #eef7f1;
-  --ncnp-green-border: #c6e3d1;
 }
 /* The seal sits right after the name, with space between them. */
 .ncnp-licence-icon {
@@ -652,31 +650,23 @@
 /* Product page */
 .ncnp-licence-details {
   margin-bottom: 16px;
-  border: 1px solid var(--ncnp-green-border);
-  border-radius: 10px;
-  background: var(--ncnp-green-bg);
-  color: var(--ncnp-green);
+  padding: 0 clamp(12px, 3%, 18px);
+  border: 1px solid #e5e8e7;
+  border-radius: 12px;
+  background: #f9faf9;
+  color: #212322;
+  text-align: start;
 }
-.ncnp-licence-head {
+.ncnp-licence-summary {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin: 0;
-  padding: 10px 14px 0;
-  font-size: 14px;
-  font-weight: 700;
-}
-.ncnp-licence-summary {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 44px;
-  padding: 8px 14px;
+  padding: 15px 0;
   cursor: pointer;
   list-style: none;
-  font-size: 13px;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  color: #197647;
+  font-size: 15px;
+  font-weight: 600;
 }
 .ncnp-licence-summary::-webkit-details-marker {
   display: none;
@@ -686,67 +676,58 @@
   outline-offset: 2px;
   border-radius: 6px;
 }
-.ncnp-licence-summary i {
-  font-size: 11px;
-  transition: transform 0.2s ease;
+.ncnp-licence-toggle {
+  margin-inline-start: auto;
+  font: 22px/1 Arial, sans-serif;
+  color: #59625f;
 }
-.ncnp-licence-more[open] .ncnp-licence-summary i {
-  transform: rotate(180deg);
+.ncnp-licence-toggle::before {
+  content: "+";
+}
+.ncnp-licence-details[open] .ncnp-licence-toggle::before {
+  content: "−";
 }
 .ncnp-licence-body {
+  display: flex;
   margin: 0;
-  padding: 0 14px 4px;
-  border-top: 1px solid var(--ncnp-green-border);
-  color: #2b2b2b;
-  font-size: 14px;
+  padding: 14px 0;
+  border-block: 1px solid #e6e9e7;
 }
 .ncnp-licence-row {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 8px 0;
-}
-.ncnp-licence-row + .ncnp-licence-row {
-  border-top: 1px dashed var(--ncnp-green-border);
-}
-.ncnp-licence-row dt {
-  font-weight: 400;
-  color: #6b6b6b;
-}
-.ncnp-licence-row dd {
-  margin: 0;
-  font-weight: 700;
-  text-align: end;
+  flex: 1;
+  min-width: 0;
   overflow-wrap: anywhere;
 }
-/* Issuer under "Valid until": the NCNP name and its logo. */
+.ncnp-licence-row + .ncnp-licence-row {
+  border-inline-start: 1px solid #e0e4e2;
+  padding-inline-start: 5%;
+  margin-inline-start: 5%;
+}
+.ncnp-licence-row dt,
+.ncnp-licence-issuer-name small {
+  display: block;
+  font-size: 13px;
+  font-weight: 400;
+  color: #686f6c;
+}
+.ncnp-licence-row dd {
+  margin: 3px 0 0;
+  font-size: 16px;
+  font-weight: 600;
+}
 .ncnp-licence-issuer {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 10px;
-  margin: 0 14px;
-  padding: 12px 0 14px;
-  border-top: 1px solid var(--ncnp-green-border);
-  color: #2b2b2b;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0;
 }
 .ncnp-licence-issuer-name {
   margin: 0;
   font-size: 14px;
-  color: #6b6b6b;
 }
 .ncnp-licence-logo {
-  display: block;
-  width: 150px;
-  max-width: 100%;
+  width: 104px;
+  max-width: 30%;
   height: auto;
-}
-@media (max-width: 575.98px) {
-  .ncnp-licence-row {
-    flex-direction: column;
-    gap: 2px;
-  }
-  .ncnp-licence-row dd {
-    text-align: start;
-  }
 }
