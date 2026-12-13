@@ -287,8 +287,8 @@ msgstr "مبلغ آخر"
 msgid "Valid fundraising licence"
 msgstr "ترخيص جمع التبرعات ساري"
 
-msgid "Licence details"
-msgstr "تفاصيل الترخيص"
+msgid "Licensing authority"
+msgstr "الجهة المرخِّصة"
 
 msgid "Licence number"
 msgstr "رقم الترخيص"
