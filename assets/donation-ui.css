@@ -390,6 +390,24 @@
   border-color: #f1eff1;
   border-radius: 8px;
 }
+.block-product .donation-amount.is-stacked > .row > .col-6 {
+  width: 100%;
+  max-width: 100%;
+}
+.block-product .donation-amount.is-stacked .donation-amount-options {
+  flex-wrap: wrap;
+}
+.block-product .donation-amount.is-stacked button,
+.block-product .donation-amount.is-stacked button:hover {
+  flex: 1 1 0;
+  min-width: 50px;
+  width: auto;
+}
+.block-product .donation-amount .button-price-name {
+  display: block;
+  font-size: .75rem;
+  line-height: 1.2;
+}
 .block-product .donation-amount button.active {
   color: var(--primaryColor);
   background: #fff;

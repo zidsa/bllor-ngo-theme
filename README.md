@@ -38,6 +38,10 @@ A donation is a product priced at 1 whose quantity is the amount donated.
   hides them.
 - Open donations have no goal and no progress bar.
 - A project is complete only when the percentage is exactly 100.
+- Suggested amounts and the amount field come from the store's donation opportunity
+  settings (`store.settings.products.donation_opportunity_settings`) once the merchant
+  saved them, else from `donate_money_*`. The settings' visibility switches need nothing
+  here: the backend applies them to each product's `meta.show_*`.
 
 ## Layout of the theme
 

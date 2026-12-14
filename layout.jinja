@@ -1,7 +1,17 @@
 {# Donation settings are read by product cards rendered inside sections, where
-   `settings` is the section's own settings, so expose them under their own names. #}
-{% set donate_money_list = settings.donate_money_money_list | default([], true) %}
-{% set donate_default_money = settings.donate_money_default_money | default(10, true) %}
+   `settings` is the section's own settings, so expose them under their own names.
+   The store's donation opportunity settings win once the merchant has saved them;
+   until then this theme's own donation settings apply. #}
+{% set donation_settings = safeget(store, 'settings.products.donation_opportunity_settings') %}
+{% if donation_settings %}
+    {% set donate_suggestions = donation_settings.suggestions %}
+    {% set donate_default_money = donation_settings.default_amount if donation_settings.amount_field == 'default_amount' else '' %}
+    {% set donate_placeholder = safeget(donation_settings, 'placeholder.' ~ session.lang) or _('Enter donation amount') %}
+{% else %}
+    {% set donate_suggestions = settings.donate_money_money_list | default([{'amount': 10}, {'amount': 50}, {'amount': 100}], true) %}
+    {% set donate_default_money = settings.donate_money_default_money | default(10, true) %}
+    {% set donate_placeholder = '' %}
+{% endif %}
 {% set is_rtl = session.locale.language.direction == 'rtl' %}
 {% set primary_color = safeget(store, 'settings.branding.colors.primary', '') or '#1972D9' %}
 <!doctype html>
