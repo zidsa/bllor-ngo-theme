@@ -1,8 +1,9 @@
 {# Amount picker. The amount is the quantity: a 1-SAR product added `amount` times.
    Expects `input_id`, and optionally `max_amount` (remaining amount to raise).
-   With the store's settings, more than three suggestions, or any named in this
-   language, take the full width above the input. Names and the placeholder are
-   merchant text, so they are escaped. #}
+   A suggestion named in this language shows the name alone; the amount stays its
+   value. With the store's settings, more than three suggestions, or any named, move
+   above the input and wrap there. Names and the placeholder are merchant text, so
+   they are escaped. #}
 {% set names = namespace(any=false) %}
 {% for suggestion in donate_suggestions %}
     {% if safeget(suggestion, 'name.' ~ session.lang) %}{% set names.any = true %}{% endif %}
@@ -22,8 +23,7 @@
                     {% set name = safeget(suggestion, 'name.' ~ session.lang) %}
                     {% set is_active = (suggestion.amount | string == prefill | string) if donation_settings else loop.first %}
                     <button class="button-price {{ 'active' if is_active }}" type="button" data-target="#{{ input_id }}" data-price="{{ suggestion.amount }}">
-                        {%- if name %}<span class="button-price-name">{{ name | e }}</span>{% endif -%}
-                        {{ suggestion.amount }}
+                        {{- name | e if name else suggestion.amount -}}
                     </button>
                 {% endfor %}
             </div>
