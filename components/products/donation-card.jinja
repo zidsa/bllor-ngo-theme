@@ -23,7 +23,6 @@
                       data-start="{{ safeget(product, 'purchase_restrictions.availability_period_start', '') or '' }}"
                       data-end="{{ safeget(product, 'purchase_restrictions.availability_period_end', '') or '' }}"></span>
             {% endif %}
-            <span class="label data-donation-remaining-amount-exceed-message"></span>
             {% if product.images %}
                 <img src="{{ image_url(product.images[0].image.large, w=500, q=85, f='auto') | trim }}" alt="{{ product.name | e }}" loading="lazy">
             {% else %}

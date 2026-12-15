@@ -171,19 +171,11 @@
     scope.find(target).val($(this).attr("data-price")).trigger("input");
   });
 
-  // Amount inputs: Arabic digits become English, and the amount is capped at what is
-  // still needed to complete the project.
+  // Amount inputs: Arabic digits become English. An amount above what the project still
+  // needs stays as chosen; the donate buttons refuse it (cart.js readQuantity).
   $(document).on("input", ".donation-input", function () {
     var input = $(this);
     var value = toEnglishDigits(input.val()).replace(/[^0-9]/g, "");
-    var max = parseInt(input.attr("data-max"), 10);
-    var message = input.closest(".block-product").find(".data-donation-remaining-amount-exceed-message");
-    if (max && parseInt(value, 10) > max) {
-      value = String(max);
-      message.text(t("maxAmount").replace("%s", max)).addClass("show");
-    } else {
-      message.removeClass("show").text("");
-    }
     input.val(value);
     // A typed amount selects the matching suggestion, or none.
     input
