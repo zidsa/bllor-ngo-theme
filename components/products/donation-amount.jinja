@@ -1,24 +1,19 @@
 {# Amount picker. The amount is the quantity: a 1-SAR product added `amount` times.
    Expects `input_id`, and optionally `max_amount` (remaining amount to raise).
    A suggestion named in this language shows the name alone; the amount stays its
-   value. With the store's settings, more than three suggestions, or any named, move
-   above the input and wrap there. Names and the placeholder are merchant text, so
+   value. With store settings, suggestions always appear above the input.
+   Names and the placeholder are merchant text, so
    they are escaped. #}
-{% set names = namespace(any=false) %}
-{% for suggestion in donate_suggestions %}
-    {% if safeget(suggestion, 'name.' ~ session.lang) %}{% set names.any = true %}{% endif %}
-{% endfor %}
-{% set is_stacked = donation_settings and (donate_suggestions | length > 3 or names.any) %}
 {% set prefill = donate_default_money %}
 {% if max_amount and prefill and prefill | int > max_amount | int %}
     {% set prefill = max_amount %}
 {% endif %}
-<div class="donation-amount {{ 'is-stacked' if is_stacked }}">
+<div class="donation-amount {{ 'is-stacked' if donation_settings }}">
     <label class="form-label" for="{{ input_id }}">{{ _('Donation amount') }}</label>
     <div class="row g-1">
         {% if donate_suggestions %}
         <div class="col-6">
-            <div class="h-100 d-flex gap-2 w-100 justify-content-between donation-amount-options">
+            <div class="h-100 {{ 'd-grid' if donation_settings else 'd-flex justify-content-between' }} gap-2 w-100 donation-amount-options">
                 {% for suggestion in donate_suggestions %}
                     {% set name = safeget(suggestion, 'name.' ~ session.lang) %}
                     {% set is_active = (suggestion.amount | string == prefill | string) if donation_settings else loop.first %}
