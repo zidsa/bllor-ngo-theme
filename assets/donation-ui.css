@@ -395,14 +395,15 @@
   max-width: 100%;
 }
 .block-product .donation-amount.is-stacked .donation-amount-options {
-  flex-wrap: wrap;
-  justify-content: flex-start !important;
+  grid-template-columns: repeat(auto-fit, minmax(min(50px, 100%), 1fr));
 }
 .block-product .donation-amount.is-stacked button,
 .block-product .donation-amount.is-stacked button:hover {
-  min-width: 50px;
+  min-width: 0;
   max-width: 100%;
   width: auto;
+  white-space: normal;
+  overflow-wrap: anywhere;
   padding-inline: .75rem;
 }
 .block-product .donation-amount button.active {
