@@ -396,17 +396,14 @@
 }
 .block-product .donation-amount.is-stacked .donation-amount-options {
   flex-wrap: wrap;
+  justify-content: flex-start !important;
 }
 .block-product .donation-amount.is-stacked button,
 .block-product .donation-amount.is-stacked button:hover {
-  flex: 1 1 0;
   min-width: 50px;
+  max-width: 100%;
   width: auto;
-}
-.block-product .donation-amount .button-price-name {
-  display: block;
-  font-size: .75rem;
-  line-height: 1.2;
+  padding-inline: .75rem;
 }
 .block-product .donation-amount button.active {
   color: var(--primaryColor);
