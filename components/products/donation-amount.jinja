@@ -1,18 +1,33 @@
 {# Amount picker. The amount is the quantity: a 1-SAR product added `amount` times.
-   Expects `input_id`, and optionally `max_amount` (remaining amount to raise). #}
-<div class="donation-amount">
+   Expects `input_id`, and optionally `max_amount` (remaining amount to raise).
+   A suggestion named in this language shows the name alone; the amount stays its
+   value. With store settings, suggestions always appear above the input.
+   Names and the placeholder are merchant text, so
+   they are escaped. #}
+{% set prefill = donate_default_money %}
+{% if max_amount and prefill and prefill | int > max_amount | int %}
+    {% set prefill = max_amount %}
+{% endif %}
+<div class="donation-amount {{ 'is-stacked' if donation_settings }}">
     <label class="form-label" for="{{ input_id }}">{{ _('Donation amount') }}</label>
     <div class="row g-1">
+        {% if donate_suggestions %}
         <div class="col-6">
-            <div class="h-100 d-flex gap-2 w-100 justify-content-between donation-amount-options">
-                {% for amount in (donate_money_list | map(attribute='amount') | list if donate_money_list else [10, 50, 100]) %}
-                    <button class="button-price {{ 'active' if loop.first }}" type="button" data-target="#{{ input_id }}" data-price="{{ amount }}">{{ amount }}</button>
+            <div class="h-100 {{ 'd-grid' if donation_settings else 'd-flex justify-content-between' }} gap-2 w-100 donation-amount-options">
+                {% for suggestion in donate_suggestions %}
+                    {% set name = safeget(suggestion, 'name.' ~ session.lang) %}
+                    {% set is_active = (suggestion.amount | string == prefill | string) if donation_settings else loop.first %}
+                    <button class="button-price {{ 'active' if is_active }}" type="button" data-target="#{{ input_id }}" data-price="{{ suggestion.amount }}">
+                        {{- name | e if name else suggestion.amount -}}
+                    </button>
                 {% endfor %}
             </div>
         </div>
-        <div class="col-6">
+        {% endif %}
+        <div class="{{ 'col-6' if donate_suggestions else 'col-12' }}">
             <div class="input-amount wrapper--input-amount">
-                <input type="text" inputmode="numeric" value="{{ donate_default_money }}" id="{{ input_id }}" class="donation-input"
+                <input type="text" inputmode="numeric" value="{{ prefill }}" id="{{ input_id }}" class="donation-input"
+                       {% if donate_placeholder %}placeholder="{{ donate_placeholder | e }}"{% endif %}
                        aria-label="{{ _('Other amount') }}" {% if max_amount %}data-max="{{ max_amount }}"{% endif %}><span>{{ safeget(store, 'settings.general.currency.symbol', '') }}</span>
             </div>
         </div>
