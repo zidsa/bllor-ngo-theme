@@ -24,31 +24,38 @@
     {% set ncnp_icon %}<svg class="ncnp-licence-seal" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg>{% endset %}
 
     {% if licence_view == 'details' %}
-        <div class="ncnp-licence ncnp-licence-details" data-ncnp-licence data-end="{{ ncnp_end }}">
-            <p class="ncnp-licence-head">{{ ncnp_icon }}<span>{{ _('Valid fundraising licence') }}</span></p>
-            <details class="ncnp-licence-more">
-                <summary class="ncnp-licence-summary">
-                    {{ _('Licence details') }}
-                    <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
-                </summary>
-                <dl class="ncnp-licence-body">
-                    <div class="ncnp-licence-row">
-                        <dt>{{ _('Licence number') }}</dt>
-                        <dd dir="ltr">{{ ncnp_number | e }}</dd>
-                    </div>
+        <details class="ncnp-licence ncnp-licence-details" data-ncnp-licence data-end="{{ ncnp_end }}">
+            <summary class="ncnp-licence-summary">
+                <img class="ncnp-licence-logo" src="{{ 'ncnp-logo.png' | asset_url }}" alt="{{ _('National Center for Non-Profit Sector') }}" width="400" height="178">
+                <span class="ncnp-licence-title">
+                    {{ _('Licensed donation opportunity') }}
+                    <small>{{ _('Licence number') }} <bdi dir="ltr" data-ncnp-number>{{ ncnp_number | e }}</bdi></small>
+                </span>
+                <span class="ncnp-licence-toggle" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+                </span>
+            </summary>
+            <div class="ncnp-licence-body">
+                <dl>
+                    <dt>{{ _('Issuing authority') }}</dt>
+                    <dd>{{ _('National Center for Non-Profit Sector') }}</dd>
                     {% if ncnp_end %}
-                        <div class="ncnp-licence-row">
-                            <dt>{{ _('Valid until') }}</dt>
-                            <dd dir="ltr">{{ ncnp_end | e }}</dd>
-                        </div>
+                        <dt>{{ _('Expiry date') }}</dt>
+                        <dd><time datetime="{{ ncnp_end | e }}">{{ ncnp_end | e }}</time></dd>
                     {% endif %}
                 </dl>
-                <div class="ncnp-licence-issuer">
-                    <p class="ncnp-licence-issuer-name">{{ _('National Center for Non-Profit Sector') }}</p>
-                    <img class="ncnp-licence-logo" src="{{ 'ncnp-logo.png' | asset_url }}" alt="{{ _('National Center for Non-Profit Sector') }}" width="400" height="178" loading="lazy">
+                <div class="ncnp-licence-actions">
+                    <button type="button" data-ncnp-copy data-success="{{ _('Copied') }}" data-failure="{{ _('Copy failed') }}">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></svg>
+                        <span aria-live="polite">{{ _('Copy number') }}</span>
+                    </button>
+                    <a href="https://es.ncnp.gov.sa/search_license" target="_blank" rel="noopener noreferrer">
+                        {{ _('Verify on NCNP') }}
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 18 6 6m0 11V6h11"/></svg>
+                    </a>
                 </div>
-            </details>
-        </div>
+            </div>
+        </details>
     {% else %}
         <button type="button" class="ncnp-licence ncnp-licence-icon" data-ncnp-licence data-end="{{ ncnp_end }}"
                 data-ncnp-tooltip data-ncnp-title="{{ _('Valid fundraising licence') }}"

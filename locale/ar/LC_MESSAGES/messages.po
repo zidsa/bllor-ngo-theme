@@ -290,14 +290,29 @@ msgstr "مبلغ آخر"
 msgid "Valid fundraising licence"
 msgstr "ترخيص جمع التبرعات ساري"
 
-msgid "Licence details"
-msgstr "تفاصيل الترخيص"
+msgid "Licensed donation opportunity"
+msgstr "فرصة تبرع مرخّصة"
 
 msgid "Licence number"
 msgstr "رقم الترخيص"
 
-msgid "Valid until"
-msgstr "ساري حتى"
+msgid "Issuing authority"
+msgstr "جهة الإصدار"
+
+msgid "Expiry date"
+msgstr "تاريخ الانتهاء"
+
+msgid "Copy number"
+msgstr "نسخ الرقم"
+
+msgid "Copied"
+msgstr "تم النسخ"
+
+msgid "Copy failed"
+msgstr "تعذّر النسخ"
+
+msgid "Verify on NCNP"
+msgstr "التحقّق في موقع المركز"
 
 msgid "National Center for Non-Profit Sector"
 msgstr "المركز الوطني لتنمية القطاع غير الربحي"
