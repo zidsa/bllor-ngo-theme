@@ -384,11 +384,27 @@
   width: 50px;
   min-height: 0;
   padding: 3px 5px;
-  color: #9d959f;
+  color: #342f3b;
   font-weight: inherit;
   background: #fff;
-  border-color: #f1eff1;
+  border-color: #cfcad4;
   border-radius: 8px;
+}
+.block-product .donation-amount.is-stacked > .row > .col-6 {
+  width: 100%;
+  max-width: 100%;
+}
+.block-product .donation-amount.is-stacked .donation-amount-options {
+  grid-template-columns: repeat(auto-fit, minmax(min(50px, 100%), 1fr));
+}
+.block-product .donation-amount.is-stacked button,
+.block-product .donation-amount.is-stacked button:hover {
+  min-width: 0;
+  max-width: 100%;
+  width: auto;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  padding-inline: .75rem;
 }
 .block-product .donation-amount button.active {
   color: var(--primaryColor);
