@@ -122,3 +122,61 @@
     padding-inline: 14px;
   }
 }
+
+/* Campaigns have one donation destination. Do not cover it with a floating action. */
+body:has(.ngo-campaign) [data-quick-donation] {
+  display: none !important;
+}
+.ngo-campaign .campaign-grid article,
+.ngo-campaign.campaign-request {
+  padding: clamp(18px, 3vw, 32px);
+  border-radius: 18px;
+  background: white;
+  color: #202630;
+}
+.ngo-campaign.campaign-request {
+  width: min(94%, 680px);
+}
+.ngo-campaign #campaign-cover {
+  background: #f6f7fa;
+  object-fit: contain;
+}
+.ngo-campaign #campaign-message {
+  margin-bottom: 18px;
+}
+.ngo-campaign #campaign-result:not(:empty) {
+  margin-block: 12px;
+}
+.ngo-campaign #campaign-picker .donation-amount .row > div {
+  width: 100%;
+  max-width: 100%;
+}
+.ngo-campaign #campaign-picker .donation-amount-options {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(min(88px, 100%), 1fr));
+  margin-bottom: 5px;
+}
+.ngo-campaign #campaign-picker .button-price {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  white-space: normal;
+  padding: 6px 4px;
+  border: 1px solid #cfcad4;
+  color: #342f3b;
+  background: #fff;
+  border-radius: 8px;
+}
+.ngo-campaign
+  #campaign-picker
+  .button-price:is(.active, :hover, :focus-visible) {
+  color: var(--primaryColor);
+  border-color: currentColor;
+}
+.ngo-campaign #campaign-picker .input-amount {
+  width: 100%;
+  min-height: 46px;
+}
+.ngo-campaign #campaign-picker .qty-product {
+  margin-top: 16px;
+}
