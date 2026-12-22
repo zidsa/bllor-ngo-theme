@@ -1,6 +1,6 @@
 {% extends "layout.jinja" %}
 {% block top_links %}
-    <link rel="stylesheet" href="{{ 'campaigns.css' | asset_url | replace('?v=v1.1.0', '?v=v1.2.0') }}">
+    <link rel="stylesheet" href="{{ 'campaigns.css' | asset_url | replace('?v=v1.1.0', '?v=v1.2.1') }}">
 {% endblock %}
 {% block content %}
 {% set ar = session.lang == 'ar' %}
@@ -60,5 +60,5 @@
         'shipping_destination': session.shipping_destination,
         'edit_mode': session.editing_mode
     } | tojson | safe }}</script>
-    <script defer src="{{ 'campaign.js' | asset_url | replace('?v=v1.1.0', '?v=v1.2.0') }}"></script>
+    <script defer src="{{ 'campaign.js' | asset_url | replace('?v=v1.1.0', '?v=v1.2.1') }}"></script>
 {% endblock %}
