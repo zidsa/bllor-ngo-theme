@@ -1,0 +1,64 @@
+{% extends "layout.jinja" %}
+{% block top_links %}
+    <link rel="stylesheet" href="{{ 'campaigns.css' | asset_url | replace('?v=v1.1.0', '?v=v1.2.0') }}">
+{% endblock %}
+{% block content %}
+{% set ar = session.lang == 'ar' %}
+<main class="ngo-campaign" data-campaign-id="{{ campaign_id | e }}">
+    <p role="status" id="campaign-status">{{ 'جارٍ تحميل الحملة…' if ar else 'Loading campaign…' }}</p>
+    <div hidden id="campaign-body" class="campaign-grid">
+        <article>
+            <img id="campaign-cover" alt="" hidden>
+            <p class="campaign-kicker">{{ store.name | e }}</p>
+            <h1 id="campaign-name" dir="auto"></h1>
+            <p>{{ 'بمبادرة من' if ar else 'Started by' }} <b id="initiator" dir="auto"></b></p>
+            <p id="campaign-message" dir="auto"></p>
+            <button type="button" class="btn btn-outline-primary" id="copy-campaign">
+                <i class="fa-regular fa-copy" aria-hidden="true"></i> {{ 'نسخ الرابط' if ar else 'Copy link' }}
+            </button>
+            <span id="copy-result" role="status"></span>
+        </article>
+        <section class="campaign-panel">
+            <h2 id="campaign-product" dir="auto"></h2>
+            <div class="progress-product">
+                <div class="campaign-row"><strong id="raised"></strong><span id="target"></span></div>
+                <progress id="campaign-progress" aria-label="{{ 'تقدم الحملة' if ar else 'Campaign progress' }}"></progress>
+                <div class="campaign-row"><span id="donations"></span><strong id="percent"></strong></div>
+            </div>
+            <p id="campaign-result" role="status"></p>
+            <div id="campaign-controls" hidden>
+                <div id="campaign-picker"></div>
+                <p id="campaign-error" class="text-danger" role="alert"></p>
+                <button class="btn btn-primary w-100" type="button" id="campaign-donate">{{ 'تبرع الآن' if ar else 'Donate now' }}</button>
+                {% if safeget(store, 'settings.checkout.is_apple_pay_quick_checkout_enabled') %}
+                    <div id="apple_pay_quick_checkout_widget" data-kit-url="{{ 'kit/vitrin-kit.es.js' | sdk_asset_url | e }}" class="mt-2"></div>
+                {% endif %}
+            </div>
+        </section>
+    </div>
+    {% set input_id = 'product-quantity' %}
+    <template id="sar-picker">
+        {% include 'components/products/donation-amount.jinja' %}
+    </template>
+    <template id="units-picker">
+        {% with product = {'meta': {}, 'formatted_price': ''} %}
+            {% include 'components/products/units-picker.jinja' %}
+        {% endwith %}
+    </template>
+</main>
+{% endblock %}
+{% block footer_scripts %}
+    <script type="application/json" id="campaign-kit-config">{{ {
+        'locale': session.locale | string,
+        'lang': session.lang,
+        'direction': session.locale.language.direction,
+        'customer_country_code': session.customer_country_code,
+        'app_env': app_env,
+        'sdk_version': sdk_version,
+        'sdk_preview_version': session.sdk_preview_version,
+        'sdk_preview_base_url': session.sdk_preview_base_url,
+        'shipping_destination': session.shipping_destination,
+        'edit_mode': session.editing_mode
+    } | tojson | safe }}</script>
+    <script defer src="{{ 'campaign.js' | asset_url | replace('?v=v1.1.0', '?v=v1.2.0') }}"></script>
+{% endblock %}

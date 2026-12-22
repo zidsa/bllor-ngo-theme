@@ -1,0 +1,47 @@
+{% if ar %}
+    <p><b>شروط حملات التبرع</b></p>
+    <p>بإنشائك حملة تبرع لصالح «{{ store.name | e }}»، فإنك توافق على ما يلي:</p>
+    <p><b>أولًا: وجهة التبرعات</b></p>
+    <p>1. تذهب جميع التبرعات المقدَّمة عبر رابط حملتك مباشرة إلى «{{ store.name | e }}»، وتُصرف على الفرصة التي اخترتها.</p>
+    <p>2. لا يستلم صاحب الحملة أي مبلغ، ولا يحق له تغيير وجهة التبرعات.</p>
+    <p>3. يلتزم صاحب الحملة بعدم جمع أي تبرعات باسم الحملة خارج رابطها.</p>
+    <p><b>ثانيًا: دور الجمعية</b></p>
+    <p>4. تراجع الجمعية طلب الحملة قبل نشره، ولها قبوله أو رفضه.</p>
+    <p>5. للجمعية إيقاف الحملة مؤقتًا أو استئنافها في أي وقت خلال مدتها.</p>
+    <p><b>ثالثًا: مدة الحملة</b></p>
+    <p>6. يبقى التبرع عبر رابط الحملة متاحًا مدة ٣٠ يومًا من تاريخ نشرها، ولا يمدد الإيقاف المؤقت هذه المدة.</p>
+    <p>7. يستمر التبرع عبر رابط الحملة بعد بلوغ هدفها، ويتوقف إذا اكتملت الفرصة، أو توقفت الفرصة عن استقبال التبرعات، أو انتهت مدة الحملة.</p>
+    <p><b>رابعًا: بيانات الحملة</b></p>
+    <p>8. لا يمكن تعديل اسم الحملة أو هدفها أو رسالتها بعد إرسالها.</p>
+    <p>9. يجب أن يكون اسم الحملة ورسالتها لائقين ومرتبطين بالفرصة، وللجمعية رفض الطلب المخالف لذلك.</p>
+    <p>10. يمكنك إخفاء حملتك المنشورة من حسابك في أي وقت، فيتوقف التبرع عبر رابطها.</p>
+    <p><b>خامسًا: الخصوصية</b></p>
+    <p>11. يظهر اسمك الأول في صفحة الحملة ما لم تختر إخفاءه عند إنشائها، ويبقى اسمك معروفًا لدى الجمعية في جميع الأحوال.</p>
+    <p>12. تطّلع في حسابك على إجمالي ما جُمع عبر حملتك وعدد التبرعات فقط، دون بيانات المتبرعين.</p>
+    <p>13. يُخصم أي مبلغ مسترجَع من إجمالي الحملة.</p>
+    <p><b>سادسًا: التواصل</b></p>
+    <p>14. إذا كان في حسابك بريد إلكتروني، نرسل إليك رسالة عند قبول حملتك أو رفضها أو إيقافها أو بلوغها هدفها أو اكتمالها أو انتهاء مدتها.</p>
+{% else %}
+    <p><b>Donation campaign terms</b></p>
+    <p>By creating a donation campaign for «{{ store.name | e }}», you agree to the following:</p>
+    <p><b>1. Where donations go</b></p>
+    <p>1. All donations made through your campaign link go directly to «{{ store.name | e }}» and are spent on the opportunity you selected.</p>
+    <p>2. The campaign owner does not receive any money and cannot change where donations go.</p>
+    <p>3. The campaign owner agrees not to collect any donations in the campaign’s name outside its link.</p>
+    <p><b>2. The NGO’s role</b></p>
+    <p>4. The NGO reviews the campaign request before publication and may approve or reject it.</p>
+    <p>5. The NGO may pause or resume the campaign at any time during its period.</p>
+    <p><b>3. Campaign period</b></p>
+    <p>6. Donations through the campaign link are available for 30 days from publication. A pause does not extend this period.</p>
+    <p>7. Donations through the campaign link continue after it reaches its goal, and stop when the opportunity is completed, the opportunity stops accepting donations, or the campaign period ends.</p>
+    <p><b>4. Campaign details</b></p>
+    <p>8. The campaign name, goal, and message cannot be edited after submission.</p>
+    <p>9. The campaign name and message must be appropriate and related to the opportunity. The NGO may reject requests that do not comply.</p>
+    <p>10. You can hide your published campaign from your account at any time, which stops donations through its link.</p>
+    <p><b>5. Privacy</b></p>
+    <p>11. Your first name appears on the campaign page unless you choose to hide it when creating the campaign. The NGO always knows your name.</p>
+    <p>12. Your account shows only the total raised through your campaign and the number of donations, without donor details.</p>
+    <p>13. Any refunded amount is deducted from the campaign total.</p>
+    <p><b>6. Communication</b></p>
+    <p>14. If your account has an email, we email you when your campaign is approved, rejected, paused, reaches its goal, completed, or when its period ends.</p>
+{% endif %}

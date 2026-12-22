@@ -1,0 +1,54 @@
+{% extends "layout.jinja" %}
+{% block top_links %}
+    <link rel="stylesheet" href="{{ 'campaigns.css' | asset_url | replace('?v=v1.1.0', '?v=v1.2.0') }}">
+{% endblock %}
+{% block content %}
+{% set ar = session.lang == 'ar' %}
+<main class="ngo-campaign campaign-request">
+    <p class="campaign-kicker">{{ store.name | e }}</p>
+    <h1 id="request-title">{{ 'أنشئ حملة' if ar else 'Create a campaign' }}</h1>
+    <p role="status" id="request-status">{{ 'جارٍ تحميل الفرص…' if ar else 'Loading opportunities…' }}</p>
+    <form class="campaign-panel" hidden id="campaign-form">
+        <div id="request-fields">
+            <label for="entry">{{ 'فرصة أو منتج التبرع' if ar else 'Opportunity or donation product' }}</label>
+            <select id="entry" class="form-select" required></select>
+            <label for="request-name">{{ 'اسم الحملة' if ar else 'Campaign name' }}</label>
+            <input id="request-name" class="form-control" required maxlength="60" dir="auto">
+            <label for="request-goal">{{ 'هدف الحملة' if ar else 'Campaign goal' }} <span id="goal-unit"></span></label>
+            <input id="request-goal" class="form-control" required inputmode="numeric" aria-describedby="goal-limit">
+            <small id="goal-limit"></small>
+            <label for="request-message">{{ 'رسالتك (اختياري)' if ar else 'Your message (optional)' }}</label>
+            <textarea id="request-message" class="form-control" rows="3" maxlength="500" dir="auto"></textarea>
+            <label><input type="checkbox" checked id="show-name"> {{ 'إظهار اسمي الأول في صفحة الحملة' if ar else 'Show my first name on the campaign page' }}</label>
+            <small>{{ 'يظهر اسمك للجمعية دائمًا. إذا ألغيت التحديد، تظهر الحملة باسم فاعل خير.' if ar else 'The NGO always sees your name. Uncheck to appear as an anonymous supporter.' }}</small>
+        </div>
+        <div id="request-review" hidden>
+            <h2 dir="auto" id="review-name"></h2>
+            <p id="review-entry"></p><strong id="review-goal"></strong>
+            <p dir="auto" id="review-message"></p>
+            <p id="review-privacy"></p>
+            <p>{{ 'تراجع الجمعية طلبك قبل نشر الحملة. تستمر الحملة 30 يومًا من النشر، حتى لو بلغت هدفها.' if ar else 'The NGO reviews your request before publication. The campaign runs for 30 days even if it reaches its goal.' }}</p>
+            <div class="d-flex align-items-center gap-2">
+                <input type="checkbox" id="agree" aria-labelledby="agreement">
+                <span id="agreement">{{ 'قرأت' if ar else 'I have read and agree to the' }}
+                    <button class="btn btn-link p-0" type="button" id="read-terms">{{ 'شروط حملات التبرع' if ar else 'donation campaign terms' }}</button>
+                    {{ 'وأوافق عليها.' if ar else '.' }}
+                </span>
+            </div>
+        </div>
+        <p role="alert" class="text-danger" id="request-error"></p>
+        <div class="d-flex gap-2">
+            <button id="edit-request" hidden type="button" class="btn btn-outline-primary">{{ 'تعديل' if ar else 'Edit' }}</button>
+            <button id="send-request" class="btn btn-primary flex-grow-1">{{ 'مراجعة الطلب' if ar else 'Review request' }}</button>
+        </div>
+    </form>
+    <a class="btn btn-primary" id="my-campaigns" hidden href="{{ '/account/campaigns' | localized_url }}">{{ 'حملاتي' if ar else 'My campaigns' }}</a>
+    <dialog id="terms" aria-label="{{ 'شروط حملات التبرع' if ar else 'Campaign terms' }}">
+        {% include 'components/campaigns/terms.jinja' %}
+        <form method="dialog"><button class="btn btn-primary w-100">{{ 'موافق' if ar else 'OK' }}</button></form>
+    </dialog>
+</main>
+{% endblock %}
+{% block footer_scripts %}
+    <script defer src="{{ 'campaign-new.js' | asset_url | replace('?v=v1.1.0', '?v=v1.2.0') }}"></script>
+{% endblock %}

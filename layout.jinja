@@ -80,7 +80,7 @@
       class="{{ 'rtl' if is_rtl else 'ltr' }} {{ 'home-page' if session.template == 'home' else 'not-home' }}">
 
 <div class="app-content">
-    {% if safeget(store, 'settings.products.quick_donation_enabled', false) %}
+    {% if not campaign_id and safeget(store, 'settings.products.quick_donation_enabled', false) %}
         {% include 'components/quick-donation.jinja' %}
     {% endif %}
 

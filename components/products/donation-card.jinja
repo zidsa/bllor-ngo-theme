@@ -47,6 +47,7 @@
             </div>
         {% endif %}
         <div data-donation-form>
+            {% include 'components/campaigns/entry.jinja' %}
             {% if can_donate and not is_complete %}
                 {% if is_item %}
                     {% include 'components/products/units-picker.jinja' %}
