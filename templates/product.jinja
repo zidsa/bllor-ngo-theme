@@ -89,6 +89,7 @@
                                     <p class="text-center text-ended d-none" data-donation-closed>{{ _('This opportunity has ended') }}</p>
                                 {% endif %}
                                 <div data-donation-form>
+                                    {% include 'components/campaigns/entry.jinja' %}
                                     {# The amount picker labels itself; the unit picker does not. #}
                                     {% if is_item %}
                                         <p class="sub-title">{{ _('Donation amount') }}</p>
