@@ -316,3 +316,198 @@ msgstr "التحقّق في موقع المركز"
 
 msgid "National Center for Non-Profit Sector"
 msgstr "المركز الوطني لتنمية القطاع غير الربحي"
+
+msgid "Create a campaign"
+msgstr "أنشئ حملة"
+
+msgid "Loading opportunities…"
+msgstr "جارٍ تحميل الفرص…"
+
+msgid "Opportunity or donation product"
+msgstr "فرصة أو منتج التبرع"
+
+msgid "Campaign name"
+msgstr "اسم الحملة"
+
+msgid "Campaign goal"
+msgstr "هدف الحملة"
+
+msgid "Your message (optional)"
+msgstr "رسالتك (اختياري)"
+
+msgid "Show my first name on the campaign page"
+msgstr "إظهار اسمي الأول في صفحة الحملة"
+
+msgid "The NGO always sees your name. Uncheck to appear as an anonymous supporter."
+msgstr "يظهر اسمك للجمعية دائمًا. إذا ألغيت التحديد، تظهر الحملة باسم فاعل خير."
+
+msgid "The NGO reviews your request before publication. The campaign runs for 30 days even if it reaches its goal."
+msgstr "تراجع الجمعية طلبك قبل نشر الحملة. تستمر الحملة 30 يومًا من النشر، حتى لو بلغت هدفها."
+
+msgid "I have read and agree to the %s."
+msgstr "قرأت %s وأوافق عليها."
+
+msgid "donation campaign terms"
+msgstr "شروط حملات التبرع"
+
+msgid "Edit"
+msgstr "تعديل"
+
+msgid "Review request"
+msgstr "مراجعة الطلب"
+
+msgid "My campaigns"
+msgstr "حملاتي"
+
+msgid "Campaign terms"
+msgstr "شروط حملات التبرع"
+
+msgid "OK"
+msgstr "موافق"
+
+msgid "Donation campaign terms"
+msgstr "شروط حملات التبرع"
+
+msgid "By creating a donation campaign for «%s», you agree to the following:"
+msgstr "بإنشائك حملة تبرع لصالح «%s»، فإنك توافق على ما يلي:"
+
+msgid "1. Where donations go"
+msgstr "أولًا: وجهة التبرعات"
+
+msgid "1. All donations made through your campaign link go directly to «%s» and are spent on the opportunity you selected."
+msgstr "1. تذهب جميع التبرعات المقدَّمة عبر رابط حملتك مباشرة إلى «%s»، وتُصرف على الفرصة التي اخترتها."
+
+msgid "2. The campaign owner does not receive any money and cannot change where donations go."
+msgstr "2. لا يستلم صاحب الحملة أي مبلغ، ولا يحق له تغيير وجهة التبرعات."
+
+msgid "3. The campaign owner agrees not to collect any donations in the campaign’s name outside its link."
+msgstr "3. يلتزم صاحب الحملة بعدم جمع أي تبرعات باسم الحملة خارج رابطها."
+
+msgid "2. The NGO’s role"
+msgstr "ثانيًا: دور الجمعية"
+
+msgid "4. The NGO reviews the campaign request before publication and may approve or reject it."
+msgstr "4. تراجع الجمعية طلب الحملة قبل نشره، ولها قبوله أو رفضه."
+
+msgid "5. The NGO may pause or resume the campaign at any time during its period."
+msgstr "5. للجمعية إيقاف الحملة مؤقتًا أو استئنافها في أي وقت خلال مدتها."
+
+msgid "3. Campaign period"
+msgstr "ثالثًا: مدة الحملة"
+
+msgid "6. Donations through the campaign link are available for 30 days from publication. A pause does not extend this period."
+msgstr "6. يبقى التبرع عبر رابط الحملة متاحًا مدة ٣٠ يومًا من تاريخ نشرها، ولا يمدد الإيقاف المؤقت هذه المدة."
+
+msgid "7. Donations through the campaign link continue after it reaches its goal, and stop when the opportunity is completed, the opportunity stops accepting donations, or the campaign period ends."
+msgstr "7. يستمر التبرع عبر رابط الحملة بعد بلوغ هدفها، ويتوقف إذا اكتملت الفرصة، أو توقفت الفرصة عن استقبال التبرعات، أو انتهت مدة الحملة."
+
+msgid "4. Campaign details"
+msgstr "رابعًا: بيانات الحملة"
+
+msgid "8. The campaign name, goal, and message cannot be edited after submission."
+msgstr "8. لا يمكن تعديل اسم الحملة أو هدفها أو رسالتها بعد إرسالها."
+
+msgid "9. The campaign name and message must be appropriate and related to the opportunity. The NGO may reject requests that do not comply."
+msgstr "9. يجب أن يكون اسم الحملة ورسالتها لائقين ومرتبطين بالفرصة، وللجمعية رفض الطلب المخالف لذلك."
+
+msgid "10. You can hide your published campaign from your account at any time, which stops donations through its link."
+msgstr "10. يمكنك إخفاء حملتك المنشورة من حسابك في أي وقت، فيتوقف التبرع عبر رابطها."
+
+msgid "5. Privacy"
+msgstr "خامسًا: الخصوصية"
+
+msgid "11. Your first name appears on the campaign page unless you choose to hide it when creating the campaign. The NGO always knows your name."
+msgstr "11. يظهر اسمك الأول في صفحة الحملة ما لم تختر إخفاءه عند إنشائها، ويبقى اسمك معروفًا لدى الجمعية في جميع الأحوال."
+
+msgid "12. Your account shows only the total raised through your campaign and the number of donations, without donor details."
+msgstr "12. تطّلع في حسابك على إجمالي ما جُمع عبر حملتك وعدد التبرعات فقط، دون بيانات المتبرعين."
+
+msgid "13. Any refunded amount is deducted from the campaign total."
+msgstr "13. يُخصم أي مبلغ مسترجَع من إجمالي الحملة."
+
+msgid "6. Communication"
+msgstr "سادسًا: التواصل"
+
+msgid "14. If your account has an email, we email you when your campaign is approved, rejected, paused, reaches its goal, completed, or when its period ends."
+msgstr "14. إذا كان في حسابك بريد إلكتروني، نرسل إليك رسالة عند قبول حملتك أو رفضها أو إيقافها أو بلوغها هدفها أو اكتمالها أو انتهاء مدتها."
+
+msgid "SAR"
+msgstr "ريال"
+
+msgid "Campaign requests are unavailable right now."
+msgstr "طلبات الحملات غير متاحة حاليًا."
+
+msgid "Unable to complete your request. Please try again."
+msgstr "تعذر إكمال الطلب. حاول مرة أخرى."
+
+msgid "Submit request"
+msgstr "إرسال الطلب"
+
+msgid "Review campaign"
+msgstr "مراجعة طلب الحملة"
+
+msgid "Up to"
+msgstr "حتى"
+
+msgid "Select an opportunity or product"
+msgstr "اختر فرصة أو منتجًا"
+
+msgid "This entry is unavailable. Select another one."
+msgstr "هذه الفرصة غير متاحة. اختر من القائمة."
+
+msgid "Enter a campaign name."
+msgstr "أدخل اسم الحملة."
+
+msgid "Enter a whole number within the displayed limit."
+msgstr "أدخل هدفًا صحيحًا ضمن الحد الموضح."
+
+msgid "Your first name will be public."
+msgstr "يظهر اسمك الأول في الحملة."
+
+msgid "Started by an anonymous supporter"
+msgstr "بمبادرة من فاعل خير"
+
+msgid "Check the selected entry and goal. Availability may have changed."
+msgstr "راجع الفرصة والهدف. قد تكون الإتاحة تغيرت."
+
+msgid "Your request is pending review"
+msgstr "طلبك بانتظار المراجعة"
+
+msgid "Track your request in My campaigns."
+msgstr "تقدر تتابع حالة الطلب من حملاتي."
+
+msgid "Check My campaigns before retrying. Submission could not be confirmed."
+msgstr "تعذر تأكيد الإرسال. تحقق من حملاتي قبل إعادة المحاولة."
+
+msgid "Started by"
+msgstr "بمبادرة من"
+
+msgid "Anonymous supporter"
+msgstr "فاعل خير"
+
+msgid "Campaign progress"
+msgstr "تقدم الحملة"
+
+msgid "Goal"
+msgstr "الهدف"
+
+msgid "Donations"
+msgstr "عدد التبرعات"
+
+msgid "Goal reached. Donations are still open."
+msgstr "حققنا الهدف، وما زال التبرع متاحًا."
+
+msgid "This campaign contributed %s to fulfil the required quantity."
+msgstr "ساهمت هذه الحملة بـ %s في إكمال الكمية المطلوبة."
+
+msgid "This campaign contributed %s to complete the opportunity."
+msgstr "ساهمت هذه الحملة بـ %s في إكمال الفرصة."
+
+msgid "This campaign is paused."
+msgstr "الحملة متوقفة مؤقتًا."
+
+msgid "This campaign has expired."
+msgstr "انتهت مدة الحملة."
+
+msgid "Donations are not available right now."
+msgstr "التبرع غير متاح حاليًا."

@@ -1,54 +1,76 @@
 {% extends "layout.jinja" %}
 {% block top_links %}
-    <link rel="stylesheet" href="{{ 'campaigns.css' | asset_url | replace('?v=v1.1.0', '?v=v1.2.1') }}">
+    <link rel="stylesheet" href="{{ 'campaigns.css' | asset_url }}">
 {% endblock %}
 {% block content %}
-{% set ar = session.lang == 'ar' %}
 <main class="ngo-campaign campaign-request">
     <p class="campaign-kicker">{{ store.name | e }}</p>
-    <h1 id="request-title">{{ 'أنشئ حملة' if ar else 'Create a campaign' }}</h1>
-    <p role="status" id="request-status">{{ 'جارٍ تحميل الفرص…' if ar else 'Loading opportunities…' }}</p>
+    <h1 id="request-title">{{ _('Create a campaign') }}</h1>
+    <p role="status" id="request-status">{{ _('Loading opportunities…') }}</p>
     <form class="campaign-panel" hidden id="campaign-form">
         <div id="request-fields">
-            <label for="entry">{{ 'فرصة أو منتج التبرع' if ar else 'Opportunity or donation product' }}</label>
+            <label for="entry">{{ _('Opportunity or donation product') }}</label>
             <select id="entry" class="form-select" required></select>
-            <label for="request-name">{{ 'اسم الحملة' if ar else 'Campaign name' }}</label>
+            <label for="request-name">{{ _('Campaign name') }}</label>
             <input id="request-name" class="form-control" required maxlength="60" dir="auto">
-            <label for="request-goal">{{ 'هدف الحملة' if ar else 'Campaign goal' }} <span id="goal-unit"></span></label>
+            <label for="request-goal">{{ _('Campaign goal') }} <span id="goal-unit"></span></label>
             <input id="request-goal" class="form-control" required inputmode="numeric" aria-describedby="goal-limit">
             <small id="goal-limit"></small>
-            <label for="request-message">{{ 'رسالتك (اختياري)' if ar else 'Your message (optional)' }}</label>
+            <label for="request-message">{{ _('Your message (optional)') }}</label>
             <textarea id="request-message" class="form-control" rows="3" maxlength="500" dir="auto"></textarea>
-            <label><input type="checkbox" checked id="show-name"> {{ 'إظهار اسمي الأول في صفحة الحملة' if ar else 'Show my first name on the campaign page' }}</label>
-            <small>{{ 'يظهر اسمك للجمعية دائمًا. إذا ألغيت التحديد، تظهر الحملة باسم فاعل خير.' if ar else 'The NGO always sees your name. Uncheck to appear as an anonymous supporter.' }}</small>
+            <label><input type="checkbox" checked id="show-name"> {{ _('Show my first name on the campaign page') }}</label>
+            <small>{{ _('The NGO always sees your name. Uncheck to appear as an anonymous supporter.') }}</small>
         </div>
         <div id="request-review" hidden>
             <h2 dir="auto" id="review-name"></h2>
             <p id="review-entry"></p><strong id="review-goal"></strong>
             <p dir="auto" id="review-message"></p>
             <p id="review-privacy"></p>
-            <p>{{ 'تراجع الجمعية طلبك قبل نشر الحملة. تستمر الحملة 30 يومًا من النشر، حتى لو بلغت هدفها.' if ar else 'The NGO reviews your request before publication. The campaign runs for 30 days even if it reaches its goal.' }}</p>
+            <p>{{ _('The NGO reviews your request before publication. The campaign runs for 30 days even if it reaches its goal.') }}</p>
             <div class="d-flex align-items-center gap-2">
                 <input type="checkbox" id="agree" aria-labelledby="agreement">
-                <span id="agreement">{{ 'قرأت' if ar else 'I have read and agree to the' }}
-                    <button class="btn btn-link p-0" type="button" id="read-terms">{{ 'شروط حملات التبرع' if ar else 'donation campaign terms' }}</button>
-                    {{ 'وأوافق عليها.' if ar else '.' }}
+                <span id="agreement">
+                    {% set terms_button %}<button class="btn btn-link p-0" type="button" id="read-terms">{{ _('donation campaign terms') }}</button>{% endset %}
+                    {{ _('I have read and agree to the %s.') | format(terms_button) }}
                 </span>
             </div>
         </div>
         <p role="alert" class="text-danger" id="request-error"></p>
         <div class="d-flex gap-2">
-            <button id="edit-request" hidden type="button" class="btn btn-outline-primary">{{ 'تعديل' if ar else 'Edit' }}</button>
-            <button id="send-request" class="btn btn-primary flex-grow-1">{{ 'مراجعة الطلب' if ar else 'Review request' }}</button>
+            <button id="edit-request" hidden type="button" class="btn btn-outline-primary">{{ _('Edit') }}</button>
+            <button id="send-request" class="btn btn-primary flex-grow-1">{{ _('Review request') }}</button>
         </div>
     </form>
-    <a class="btn btn-primary" id="my-campaigns" hidden href="{{ '/account/campaigns' | localized_url }}">{{ 'حملاتي' if ar else 'My campaigns' }}</a>
-    <dialog id="terms" aria-label="{{ 'شروط حملات التبرع' if ar else 'Campaign terms' }}">
+    <a class="btn btn-primary" id="my-campaigns" hidden href="{{ '/account/campaigns' | localized_url }}">{{ _('My campaigns') }}</a>
+    <dialog id="terms" aria-label="{{ _('Campaign terms') }}">
         {% include 'components/campaigns/terms.jinja' %}
-        <form method="dialog"><button class="btn btn-primary w-100">{{ 'موافق' if ar else 'OK' }}</button></form>
+        <form method="dialog"><button class="btn btn-primary w-100">{{ _('OK') }}</button></form>
     </dialog>
 </main>
 {% endblock %}
 {% block footer_scripts %}
-    <script defer src="{{ 'campaign-new.js' | asset_url | replace('?v=v1.1.0', '?v=v1.2.1') }}"></script>
+    <script>
+        window.campaignTexts = {{ {
+            'units': _('units'),
+            'sar': _('SAR'),
+            'unavailable': _('Campaign requests are unavailable right now.'),
+            'retry': _('Unable to complete your request. Please try again.'),
+            'submit': _('Submit request'),
+            'review': _('Review request'),
+            'reviewTitle': _('Review campaign'),
+            'title': _('Create a campaign'),
+            'upTo': _('Up to'),
+            'select': _('Select an opportunity or product'),
+            'entryUnavailable': _('This entry is unavailable. Select another one.'),
+            'enterName': _('Enter a campaign name.'),
+            'enterGoal': _('Enter a whole number within the displayed limit.'),
+            'namePublic': _('Your first name will be public.'),
+            'nameHidden': _('Started by an anonymous supporter'),
+            'checkRequest': _('Check the selected entry and goal. Availability may have changed.'),
+            'pendingTitle': _('Your request is pending review'),
+            'pending': _('Track your request in My campaigns.'),
+            'unconfirmed': _('Check My campaigns before retrying. Submission could not be confirmed.')
+        } | tojson }};
+    </script>
+    <script defer src="{{ 'campaign-new.js' | asset_url }}"></script>
 {% endblock %}

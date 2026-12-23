@@ -106,10 +106,14 @@
   }
 
   // On the product page the payload is read from #product-form (product id, amount and
-  // custom fields); on cards it is the product id and the amount.
+  // custom fields); on cards it is the product id and the amount, plus the campaign on its page.
   function payloadFor(button, productId, quantity) {
     var form = button && button.getAttribute("data-form");
-    return form ? { form_id: form } : { product_id: productId, quantity: quantity };
+    if (form) return { form_id: form };
+    var payload = { product_id: productId, quantity: quantity };
+    var campaign = button && button.getAttribute("data-campaign-id");
+    if (campaign) payload.campaign_id = campaign;
+    return payload;
   }
 
   function addToCart(productId, quantity, button) {
@@ -180,6 +184,15 @@
     });
   }
 
+  // "Donate now" is the only action on a campaign page, so it is shown even when the store has no
+  // checkout popup, and the donor then continues on the checkout page.
+  function afterCampaignDonation(saved) {
+    if (!saved) return toast(t("campaignClosed"), true);
+    if (!window.checkout_dialog && !window.checkoutDialogOpenBuyNow) {
+      window.location.href = document.body.getAttribute("data-checkout-url");
+    }
+  }
+
   function cartUrl(query) {
     return (document.body.getAttribute("data-cart-url") || "/cart") + (query || "");
   }
@@ -212,7 +225,12 @@
         })
       ).catch(function () {});
     } else if (now) {
-      withSpinner(button, donateNow(button.getAttribute("data-donation-now"), quantity, button)).catch(function () {});
+      withSpinner(
+        button,
+        donateNow(button.getAttribute("data-donation-now"), quantity, button).then(function (saved) {
+          if (button.hasAttribute("data-campaign-id")) afterCampaignDonation(saved);
+        })
+      ).catch(function () {});
     } else if (gift) {
       // A donation gift covers one project, as in the old storefront: the cart keeps only this
       // donation, then Vitrin's gift dialog on the cart page collects the details.
