@@ -2,7 +2,7 @@
   "use strict";
   const get = (id) => document.getElementById(id);
   const ar = document.documentElement.lang.startsWith("ar");
-  const t = (arabic, english) => (ar ? arabic : english);
+  const t = (key) => window.campaignTexts[key];
   const form = get("campaign-form");
   const entry = /** @type {HTMLSelectElement} */ (get("entry"));
   const goal = /** @type {HTMLInputElement} */ (get("request-goal"));
@@ -15,17 +15,10 @@
   const selected = () => products.find((product) => product.id === entry.value);
   const nameOf = (item) =>
     item.name[ar ? "ar" : "en"] || item.name.ar || item.name.en;
-  const units = (item) =>
-    item.unit === "units" ? t("وحدة", "units") : t("ريال", "SAR");
+  const units = (item) => (item.unit === "units" ? t("units") : t("sar"));
   const number = (n) => Number(n).toLocaleString("en-US");
-  const unavailable = t(
-    "طلبات الحملات غير متاحة حاليًا.",
-    "Campaign requests are unavailable right now.",
-  );
-  const retry = t(
-    "تعذر إكمال الطلب. حاول مرة أخرى.",
-    "Unable to complete your request. Please try again.",
-  );
+  const unavailable = t("unavailable");
+  const retry = t("retry");
   let products = [];
   let review = false;
   let sending = false;
@@ -37,12 +30,8 @@
     agree.checked = false;
     agree.required = next;
     send.disabled = next;
-    send.textContent = next
-      ? t("إرسال الطلب", "Submit request")
-      : t("مراجعة الطلب", "Review request");
-    get("request-title").textContent = next
-      ? t("مراجعة طلب الحملة", "Review campaign")
-      : t("أنشئ حملة", "Create a campaign");
+    send.textContent = next ? t("submit") : t("review");
+    get("request-title").textContent = next ? t("reviewTitle") : t("title");
     error.textContent = "";
     (next ? agree : entry).focus();
   }
@@ -51,7 +40,7 @@
     const item = selected();
     get("goal-unit").textContent = item ? "(" + units(item) + ")" : "";
     get("goal-limit").textContent = item
-      ? t("حتى ", "Up to ") + number(item.goal_max) + " " + units(item)
+      ? t("upTo") + " " + number(item.goal_max) + " " + units(item)
       : "";
     error.textContent = "";
   }
@@ -70,12 +59,7 @@
         status.textContent = unavailable;
         return;
       }
-      entry.add(
-        new Option(
-          t("اختر فرصة أو منتجًا", "Select an opportunity or product"),
-          "",
-        ),
-      );
+      entry.add(new Option(t("select"), ""));
       products.forEach((item) => entry.add(new Option(nameOf(item), item.id)));
       const requested = location.pathname.match(
         /\/campaigns\/new\/([^/]+)/,
@@ -83,12 +67,7 @@
       if (requested && products.some((item) => item.id === requested))
         entry.value = requested;
       status.textContent =
-        requested && !selected()
-          ? t(
-              "هذه الفرصة غير متاحة. اختر من القائمة.",
-              "This entry is unavailable. Select another one.",
-            )
-          : "";
+        requested && !selected() ? t("entryUnavailable") : "";
       showLimit();
       form.hidden = false;
     } catch (e) {
@@ -124,12 +103,7 @@
       amount > product.goal_max
     ) {
       if (review) setStep(false);
-      error.textContent = !name
-        ? t("أدخل اسم الحملة.", "Enter a campaign name.")
-        : t(
-            "أدخل هدفًا صحيحًا ضمن الحد الموضح.",
-            "Enter a whole number within the displayed limit.",
-          );
+      error.textContent = !name ? t("enterName") : t("enterGoal");
       return;
     }
     const payload = {
@@ -148,8 +122,8 @@
       get("review-goal").textContent = number(amount) + " " + units(product);
       get("review-message").textContent = payload.message;
       get("review-privacy").textContent = payload.show_first_name
-        ? t("يظهر اسمك الأول في الحملة.", "Your first name will be public.")
-        : t("بمبادرة من فاعل خير", "Started by an anonymous supporter");
+        ? t("namePublic")
+        : t("nameHidden");
       setStep(true);
       return;
     }
@@ -173,30 +147,18 @@
           error.textContent =
             typeof result.detail === "string"
               ? result.detail
-              : t(
-                  "راجع الفرصة والهدف. قد تكون الإتاحة تغيرت.",
-                  "Check the selected entry and goal. Availability may have changed.",
-                );
+              : t("checkRequest");
           return;
         }
         throw new Error();
       }
       form.hidden = true;
-      get("request-title").textContent = t(
-        "طلبك بانتظار المراجعة",
-        "Your request is pending review",
-      );
-      status.textContent = t(
-        "تقدر تتابع حالة الطلب من حملاتي.",
-        "Track your request in My campaigns.",
-      );
+      get("request-title").textContent = t("pendingTitle");
+      status.textContent = t("pending");
       get("my-campaigns").hidden = false;
       get("my-campaigns").focus();
     } catch {
-      error.textContent = t(
-        "تعذر تأكيد الإرسال. تحقق من حملاتي قبل إعادة المحاولة.",
-        "Check My campaigns before retrying. Submission could not be confirmed.",
-      );
+      error.textContent = t("unconfirmed");
       get("my-campaigns").hidden = false;
     } finally {
       sending = edit.disabled = agree.disabled = false;

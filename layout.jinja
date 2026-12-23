@@ -80,7 +80,7 @@
       class="{{ 'rtl' if is_rtl else 'ltr' }} {{ 'home-page' if session.template == 'home' else 'not-home' }}">
 
 <div class="app-content">
-    {% if not campaign_id and safeget(store, 'settings.products.quick_donation_enabled', false) %}
+    {% if safeget(store, 'settings.products.quick_donation_enabled', false) %}
         {% include 'components/quick-donation.jinja' %}
     {% endif %}
 
@@ -101,6 +101,7 @@
         addedToCart: "{{ _('Donation added successfully!') }}",
         enterAmount: "{{ _('Please enter the donation amount') }}",
         maxAmount: "{{ _('The maximum donation amount is %s') }}",
+        campaignClosed: "{{ _('Donations are not available right now.') }}",
         copied: "{{ _('The link has been copied to the clipboard') }}",
         giftOneProject: "{{ _('A donation gift can include one project only. Remove the other projects to send it as a gift.') }}"
     };
