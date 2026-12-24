@@ -131,43 +131,42 @@
     return normalize(a) === normalize(b);
   }
 
-  // Leaves the cart holding only this donation. The donation is saved first and the other lines
-  // are removed after, so a refused donation (e.g. the store needs a location the donor has not
-  // picked yet) leaves the cart as it was. A gift already on the cart belongs to the old lines,
-  // so it is cleared too. Resolves true when the donation was saved.
+  // One at a time: parallel writes to the same cart can race.
+  function removeLines(zid, lines) {
+    return lines.reduce(function (done, line) {
+      return done.then(function () {
+        return zid.cart.removeProduct({ product_id: line.id, options: { showErrorNotification: true } });
+      });
+    }, Promise.resolve());
+  }
+
+  // Leaves the cart holding only this donation. This project's own line goes first: changing its
+  // amount instead would keep the campaign it was donated to. The other lines are removed after the
+  // donation is saved, so a refused donation (e.g. the store needs a location the donor has not
+  // picked yet) leaves them in the cart. A gift already on the cart belongs to the old lines, so it
+  // is cleared too. Resolves true when the donation was saved.
   function keepOnlyDonation(zid, productId, quantity, button) {
     return zid.cart.get({ showErrorNotification: true }).then(function (current) {
-      var lines = (current && current.products) || [];
-      // The cart API returns product ids without dashes; the buttons carry the dashed UUID.
-      var sameProject = lines.filter(function (line) {
-        return sameId(line.product_id, productId);
-      })[0];
-      var saveDonation = sameProject
-        ? zid.cart
-            .updateProduct({ product_id: sameProject.id, quantity: quantity }, { showErrorNotification: true })
+      var sameProject = [];
+      var others = [];
+      ((current && current.products) || []).forEach(function (line) {
+        // The cart API returns product ids without dashes; the buttons carry the dashed UUID.
+        (sameId(line.product_id, productId) ? sameProject : others).push(line);
+      });
+      return removeLines(zid, sameProject)
+        .then(function () {
+          return addToCart(productId, quantity, button);
+        })
+        .then(function (response) {
+          if (!(response && response.item)) return false;
+          return removeLines(zid, others)
+            .then(function () {
+              if (current && current.gift_card_details) return zid.cart.removeGiftCard({ showErrorNotification: true });
+            })
             .then(function () {
               return true;
-            })
-        : addToCart(productId, quantity, button).then(function (response) {
-            return !!(response && response.item);
-          });
-      return saveDonation.then(function (saved) {
-        if (!saved) return false;
-        // One at a time: parallel writes to the same cart can race.
-        return lines
-          .reduce(function (done, line) {
-            if (line === sameProject) return done;
-            return done.then(function () {
-              return zid.cart.removeProduct({ product_id: line.id, options: { showErrorNotification: true } });
             });
-          }, Promise.resolve())
-          .then(function () {
-            if (current && current.gift_card_details) return zid.cart.removeGiftCard({ showErrorNotification: true });
-          })
-          .then(function () {
-            return true;
-          });
-      });
+        });
     });
   }
 
@@ -231,9 +230,9 @@
           if (button.hasAttribute("data-campaign-id")) afterCampaignDonation(saved);
         })
       ).catch(function (error) {
-        // The SDK shows every refusal except these two.
+        // The SDK leaves these two to the page.
         var message = error && error.responseData && error.responseData.message;
-        if (/PRODUCT_(NOT_PUBLISHED|QTY_NOT_ENOUGH)/.test(message && message.code)) toast(t("campaignClosed"), true);
+        if (/PRODUCT_(NOT_PUBLISHED|QTY_NOT_ENOUGH_FOR_DESTINATION)/.test(message && message.code)) toast(t("campaignClosed"), true);
       });
     } else if (gift) {
       // A donation gift covers one project, as in the old storefront: the cart keeps only this
