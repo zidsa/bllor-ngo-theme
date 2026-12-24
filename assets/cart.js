@@ -230,9 +230,9 @@
           if (button.hasAttribute("data-campaign-id")) afterCampaignDonation(saved);
         })
       ).catch(function (error) {
-        // The SDK shows every refusal except these two.
+        // The SDK leaves these two to the page.
         var message = error && error.responseData && error.responseData.message;
-        if (/PRODUCT_(NOT_PUBLISHED|QTY_NOT_ENOUGH)/.test(message && message.code)) toast(t("campaignClosed"), true);
+        if (/PRODUCT_(NOT_PUBLISHED|QTY_NOT_ENOUGH_FOR_DESTINATION)/.test(message && message.code)) toast(t("campaignClosed"), true);
       });
     } else if (gift) {
       // A donation gift covers one project, as in the old storefront: the cart keeps only this
