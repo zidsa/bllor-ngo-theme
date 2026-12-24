@@ -1,0 +1,76 @@
+{% extends "layout.jinja" %}
+{% block top_links %}
+    <link rel="stylesheet" href="{{ 'campaigns.css' | asset_url }}">
+{% endblock %}
+{% block content %}
+<main class="ngo-campaign campaign-request">
+    <p class="campaign-kicker">{{ store.name | e }}</p>
+    <h1 id="request-title">{{ _('Create a campaign') }}</h1>
+    <p role="status" id="request-status">{{ _('Loading opportunities…') }}</p>
+    <form class="campaign-panel" hidden id="campaign-form">
+        <div id="request-fields">
+            <label for="entry">{{ _('Opportunity or donation product') }}</label>
+            <select id="entry" class="form-select" required></select>
+            <label for="request-name">{{ _('Campaign name') }}</label>
+            <input id="request-name" class="form-control" required maxlength="60" dir="auto">
+            <label for="request-goal">{{ _('Campaign goal') }} <span id="goal-unit"></span></label>
+            <input id="request-goal" class="form-control" required inputmode="numeric" aria-describedby="goal-limit">
+            <small id="goal-limit"></small>
+            <label for="request-message">{{ _('Your message (optional)') }}</label>
+            <textarea id="request-message" class="form-control" rows="3" maxlength="500" dir="auto"></textarea>
+            <label><input type="checkbox" checked id="show-name"> {{ _('Show my first name on the campaign page') }}</label>
+            <small>{{ _('The NGO always sees your name. Uncheck to appear as an anonymous supporter.') }}</small>
+        </div>
+        <div id="request-review" hidden>
+            <h2 dir="auto" id="review-name"></h2>
+            <p id="review-entry"></p><strong id="review-goal"></strong>
+            <p dir="auto" id="review-message"></p>
+            <p id="review-privacy"></p>
+            <p>{{ _('The NGO reviews your request before publication. The campaign runs for 30 days even if it reaches its goal.') }}</p>
+            <div class="d-flex align-items-center gap-2">
+                <input type="checkbox" id="agree" aria-labelledby="agreement">
+                <span id="agreement">
+                    {% set terms_button %}<button class="btn btn-link p-0" type="button" id="read-terms">{{ _('donation campaign terms') }}</button>{% endset %}
+                    {{ _('I have read and agree to the %s.') | format(terms_button) }}
+                </span>
+            </div>
+        </div>
+        <p role="alert" class="text-danger" id="request-error"></p>
+        <div class="d-flex gap-2">
+            <button id="edit-request" hidden type="button" class="btn btn-outline-primary">{{ _('Edit') }}</button>
+            <button id="send-request" class="btn btn-primary flex-grow-1">{{ _('Review request') }}</button>
+        </div>
+    </form>
+    <a class="btn btn-primary" id="my-campaigns" hidden href="{{ '/account/campaigns' | localized_url }}">{{ _('My campaigns') }}</a>
+    <dialog id="terms" aria-label="{{ _('Campaign terms') }}">
+        {% include 'components/campaigns/terms.jinja' %}
+        <form method="dialog"><button class="btn btn-primary w-100">{{ _('OK') }}</button></form>
+    </dialog>
+</main>
+{% endblock %}
+{% block footer_scripts %}
+    <script>
+        window.campaignTexts = {{ {
+            'units': _('units'),
+            'sar': _('SAR'),
+            'unavailable': _('Campaign requests are unavailable right now.'),
+            'retry': _('Unable to complete your request. Please try again.'),
+            'submit': _('Submit request'),
+            'review': _('Review request'),
+            'reviewTitle': _('Review campaign'),
+            'title': _('Create a campaign'),
+            'upTo': _('Up to'),
+            'select': _('Select an opportunity or product'),
+            'entryUnavailable': _('This entry is unavailable. Select another one.'),
+            'enterName': _('Enter a campaign name.'),
+            'enterGoal': _('Enter a whole number within the displayed limit.'),
+            'namePublic': _('Your first name will be public.'),
+            'nameHidden': _('Started by an anonymous supporter'),
+            'checkRequest': _('Check the selected entry and goal. Availability may have changed.'),
+            'pendingTitle': _('Your request is pending review'),
+            'pending': _('Track your request in My campaigns.'),
+            'unconfirmed': _('Check My campaigns before retrying. Submission could not be confirmed.')
+        } | tojson }};
+    </script>
+    <script defer src="{{ 'campaign-new.js' | asset_url }}"></script>
+{% endblock %}

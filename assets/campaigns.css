@@ -1,0 +1,182 @@
+.ngo-campaign {
+  max-width: 1090px;
+  margin: clamp(24px, 5vw, 72px) auto;
+  padding-inline: 20px;
+  color: #202630;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.ngo-campaign [hidden] {
+  display: none !important;
+}
+.ngo-campaign h1 {
+  font-size: clamp(25px, 3vw, 34px);
+  font-weight: 700;
+  margin-block: 12px 20px;
+}
+.ngo-campaign h2 {
+  font-size: 21px;
+  font-weight: 650;
+  margin-bottom: 20px;
+}
+.ngo-campaign .campaign-kicker {
+  color: var(--primaryColor);
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.campaign-grid {
+  display: grid;
+  grid-template-columns: 1.18fr 1fr;
+  gap: clamp(24px, 5vw, 64px);
+  align-items: start;
+}
+.campaign-grid > * {
+  min-width: 0;
+}
+#campaign-cover {
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  border-radius: 18px;
+  margin-bottom: 24px;
+}
+#campaign-message,
+#review-message {
+  white-space: pre-line;
+}
+.campaign-panel,
+.ngo-campaign dialog {
+  background: #fff;
+  padding: clamp(18px, 3vw, 32px);
+  border: 1px solid #e6e8ed;
+  border-radius: 18px;
+  box-shadow: 0 6px 26px #14284609;
+}
+.ngo-campaign .progress-product {
+  border-radius: 12px;
+  background: #f7f8fa;
+  padding: 18px;
+  margin-block: 18px;
+}
+.ngo-campaign progress {
+  display: block;
+  width: 100%;
+  height: 12px;
+  margin: 12px 0;
+  accent-color: var(--primaryColor);
+}
+.campaign-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px;
+}
+.campaign-row strong {
+  color: var(--primaryColor);
+}
+.ngo-campaign .btn-primary {
+  min-height: 46px;
+}
+.ngo-campaign [role="alert"] {
+  margin-block: 12px;
+}
+.campaign-request {
+  max-width: 680px;
+}
+.campaign-request label {
+  display: block;
+  margin: 20px 0 7px;
+  font-weight: 600;
+}
+.campaign-request label:first-child {
+  margin-top: 0;
+}
+.campaign-request input:not([type="checkbox"]),
+.campaign-request select {
+  min-height: 46px;
+}
+.campaign-request input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--primaryColor);
+  vertical-align: middle;
+}
+.campaign-request small {
+  display: block;
+  color: #636b78;
+  margin-top: 6px;
+}
+.campaign-request dialog {
+  width: min(94vw, 590px);
+  max-height: 80vh;
+  margin: auto;
+}
+.campaign-request dialog::backdrop {
+  background: #1015207a;
+}
+@media (max-width: 760px) {
+  .campaign-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ngo-campaign {
+    padding-inline: 14px;
+  }
+}
+
+/* Campaigns have one donation destination. Do not cover it with a floating action. */
+body:has(.ngo-campaign) [data-quick-donation] {
+  display: none !important;
+}
+.ngo-campaign .campaign-grid article,
+.ngo-campaign.campaign-request {
+  padding: clamp(18px, 3vw, 32px);
+  border-radius: 18px;
+  background: white;
+  color: #202630;
+}
+.ngo-campaign.campaign-request {
+  width: min(94%, 680px);
+}
+.ngo-campaign #campaign-cover {
+  background: #f6f7fa;
+  object-fit: contain;
+}
+.ngo-campaign #campaign-message {
+  margin-bottom: 18px;
+}
+.ngo-campaign #campaign-result:not(:empty) {
+  margin-block: 12px;
+}
+.ngo-campaign #campaign-picker .donation-amount .row > div {
+  width: 100%;
+  max-width: 100%;
+}
+.ngo-campaign #campaign-picker .donation-amount-options {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(min(88px, 100%), 1fr));
+  margin-bottom: 5px;
+}
+.ngo-campaign #campaign-picker .button-price {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  white-space: normal;
+  padding: 6px 4px;
+  border: 1px solid #cfcad4;
+  color: #342f3b;
+  background: #fff;
+  border-radius: 8px;
+}
+.ngo-campaign
+  #campaign-picker
+  .button-price:is(.active, :hover, :focus-visible) {
+  color: var(--primaryColor);
+  border-color: currentColor;
+}
+.ngo-campaign #campaign-picker .input-amount {
+  width: 100%;
+  min-height: 46px;
+}
+.ngo-campaign #campaign-picker .qty-product {
+  margin-top: 16px;
+}

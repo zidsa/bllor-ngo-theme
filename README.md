@@ -52,6 +52,7 @@ A donation is a product priced at 1 whose quantity is the amount donated.
 | `sections/` | The three home sections, under their legacy file names |
 | `components/products/donation-card.jinja` | The donation card used by every list, built from `donation-progress`, `donation-amount` and `units-picker` |
 | `components/cart/donation-line.jinja` | One cart line, in the legacy cart markup that `assets/cart.css` styles |
+| `templates/campaign.jinja`, `templates/campaign_new.jinja` | A supporter's campaign page and the request form. Vitrin gives the first one `campaign` |
 | `components/quick-donation.jinja` | The floating quick donation widget |
 | `assets/cart.js` | Add to cart, donate now and gift, on Vitrin's theme SDK (`window.zid`) |
 | `assets/js.js` | Navigation, amount pickers, the amount cap and the donation availability window |
@@ -72,6 +73,8 @@ A donation is a product priced at 1 whose quantity is the amount donated.
   otherwise donors use "Add to cart". When shown it uses `zid.cart.buyNow`, which empties the
   cart, adds this donation and opens Vitrin's login or checkout dialog. It never redirects to
   `/checkout`. The quick donation widget uses the same flow (`bllorCart.donateNow`).
+  A campaign page has no "Add to cart", so its button always shows, and without the popup the
+  donor continues on `/checkout`.
 - **The categories page reuses the server-rendered card**: each category loads its first
   opportunities from its own category page, instead of rebuilding the card in JavaScript.
 - **Home tabs that point at the legacy `demo_products` placeholder are hidden.** Catalog

@@ -1,0 +1,85 @@
+{% extends "layout.jinja" %}
+
+{% block top_links %}
+    <link rel="stylesheet" href="{{ 'campaigns.css' | asset_url }}">
+{% endblock %}
+
+{% block content %}
+{% set is_units = campaign.unit == 'units' %}
+{% set unit = _('units') if is_units else _('SAR') %}
+{% set raised = '{:,}'.format(campaign.progress) ~ ' ' ~ unit %}
+{% set input_id = 'product-quantity' %}
+<main class="ngo-campaign" data-campaign-id="{{ campaign.id }}" data-product-id="{{ campaign.product_id }}">
+    <div class="campaign-grid">
+        <article>
+            <img id="campaign-cover" alt="" hidden>
+            <p class="campaign-kicker">{{ store.name | e }}</p>
+            <h1 dir="auto">{{ campaign.name }}</h1>
+            <p>{{ _('Started by') }} <b dir="auto">{{ campaign.initiator_first_name or _('Anonymous supporter') }}</b></p>
+            <p id="campaign-message" dir="auto">{{ campaign.message }}</p>
+            <button type="button" class="btn btn-outline-primary" data-copy-url="{{ url_for('campaign', campaign_id=campaign.id) }}">
+                <i class="fa-regular fa-copy" aria-hidden="true"></i> {{ _('Copy link') }}
+            </button>
+        </article>
+        <section class="campaign-panel">
+            <h2 id="campaign-product" dir="auto"></h2>
+            <div class="progress-product">
+                <div class="campaign-row">
+                    <strong>{{ raised }}</strong>
+                    <span>{{ _('Goal') }} {{ '{:,}'.format(campaign.goal) }} {{ unit }}</span>
+                </div>
+                <progress max="{{ campaign.goal }}" value="{{ campaign.progress }}" aria-label="{{ _('Campaign progress') }}"></progress>
+                <div class="campaign-row">
+                    <span>{{ _('Donations') }} {{ '{:,}'.format(campaign.donations) }}</span>
+                    <strong>{{ campaign.progress * 100 // campaign.goal }}%</strong>
+                </div>
+            </div>
+            {% if campaign.accepts_donations %}
+                {% if campaign.progress >= campaign.goal %}
+                    <p id="campaign-result">{{ _('Goal reached. Donations are still open.') }}</p>
+                {% endif %}
+                <div id="campaign-picker">
+                    {% if is_units %}
+                        {# campaign.js fills the unit price and the limit. #}
+                        {% with product = {'meta': {}, 'formatted_price': ''} %}
+                            {% include 'components/products/units-picker.jinja' %}
+                        {% endwith %}
+                    {% else %}
+                        {% include 'components/products/donation-amount.jinja' %}
+                    {% endif %}
+                </div>
+                <button class="btn btn-primary w-100 mt-3" type="button" data-donation-now="{{ campaign.product_id }}" data-campaign-id="{{ campaign.id }}" data-input="#{{ input_id }}">{{ _('Donate now') }}</button>
+                {% if safeget(store, 'settings.checkout.is_apple_pay_quick_checkout_enabled') %}
+                    <div id="apple_pay_quick_checkout_widget" data-kit-url="{{ 'kit/vitrin-kit.es.js' | sdk_asset_url | e }}" class="mt-2"></div>
+                {% endif %}
+            {% else %}
+                <p id="campaign-result">
+                    {%- if campaign.status == 'completed' -%}
+                        {{ (_('This campaign contributed %s to fulfil the required quantity.') if is_units else _('This campaign contributed %s to complete the opportunity.')) | format(raised) }}
+                    {%- elif campaign.status == 'paused' -%}
+                        {{ _('This campaign is paused.') }}
+                    {%- elif campaign.status == 'expired' -%}
+                        {{ _('This campaign has expired.') }}
+                    {%- else -%}
+                        {{ _('Donations are not available right now.') }}
+                    {%- endif -%}
+                </p>
+            {% endif %}
+        </section>
+    </div>
+</main>
+{% endblock %}
+
+{% block footer_scripts %}
+    <script type="application/json" id="campaign-kit-config">{{ {
+        'locale': session.locale | string,
+        'lang': session.lang,
+        'direction': session.locale.language.direction,
+        'customer_country_code': session.customer_country_code,
+        'app_env': app_env,
+        'sdk_version': sdk_version,
+        'shipping_destination': session.shipping_destination,
+        'edit_mode': session.editing_mode
+    } | tojson | safe }}</script>
+    <script defer src="{{ 'campaign.js' | asset_url }}"></script>
+{% endblock %}

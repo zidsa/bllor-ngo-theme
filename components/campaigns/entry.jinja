@@ -1,0 +1,6 @@
+{% if safeget(store, 'settings.checkout.is_supporter_campaigns_enabled', false) and (is_project or is_item) and not is_complete and (product.sku or '')[:3] != 'QD.' %}
+    <a class="btn btn-link w-100 mt-2" href="{{ ('/campaigns/new/' ~ product.id) | localized_url }}">
+        <i class="fa-solid fa-bullhorn me-1" aria-hidden="true"></i>
+        {{ _('Create a campaign') }}
+    </a>
+{% endif %}
