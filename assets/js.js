@@ -202,7 +202,8 @@
   // needs stays as chosen; the donate buttons refuse it (cart.js readQuantity).
   $(document).on("input", ".donation-input", function () {
     var input = $(this);
-    var value = toEnglishDigits(input.val()).replace(/[^0-9]/g, "");
+    // The decimal point stays while typing: without it 10.50 would read 1050.
+    var value = toEnglishDigits(input.val()).replace(/٫/g, ".").replace(/[^0-9.]/g, "");
     input.val(value);
     // A typed amount selects the matching suggestion, or none.
     input
@@ -211,6 +212,11 @@
       .each(function () {
         $(this).toggleClass("active", $(this).attr("data-price") === value);
       });
+  });
+
+  // Donations are whole amounts.
+  $(document).on("change", ".donation-input", function () {
+    $(this).val(parseInt($(this).val(), 10) || "");
   });
 
   function sharedProductUrl(productUrl) {
