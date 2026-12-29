@@ -511,3 +511,18 @@ msgstr "انتهت مدة الحملة."
 
 msgid "Donations are not available right now."
 msgstr "التبرع غير متاح حاليًا."
+
+msgid "Example: Water in honor of my father"
+msgstr "مثال: سقيا عن والدي"
+
+msgid "Enter your goal"
+msgstr "أدخل هدف الحملة"
+
+msgid "Tell people why you started this campaign"
+msgstr "شارك من تحب سبب إطلاقك للحملة"
+
+msgid "You cannot edit your campaign after submitting it."
+msgstr "بعد الإرسال لن تتمكن من تعديل بيانات الحملة."
+
+msgid "Send for review"
+msgstr "إرسال للجمعية للمراجعة"

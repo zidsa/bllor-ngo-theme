@@ -4,47 +4,60 @@
 {% endblock %}
 {% block content %}
 <main class="ngo-campaign campaign-request">
-    <p class="campaign-kicker">{{ store.name | e }}</p>
     <h1 id="request-title">{{ _('Create a campaign') }}</h1>
     <p role="status" id="request-status">{{ _('Loading opportunities…') }}</p>
-    <form class="campaign-panel" hidden id="campaign-form">
-        <div id="request-fields">
-            <label for="entry">{{ _('Opportunity or donation product') }}</label>
-            <select id="entry" class="form-select" required></select>
-            <label for="request-name">{{ _('Campaign name') }}</label>
-            <input id="request-name" class="form-control" required maxlength="60" dir="auto">
-            <label for="request-goal">{{ _('Campaign goal') }} <span id="goal-unit"></span></label>
-            <input id="request-goal" class="form-control" required inputmode="numeric" aria-describedby="goal-limit">
-            <small id="goal-limit"></small>
-            <label for="request-message">{{ _('Your message (optional)') }}</label>
-            <textarea id="request-message" class="form-control" rows="3" maxlength="500" dir="auto"></textarea>
-            <label><input type="checkbox" checked id="show-name"> {{ _('Show my first name on the campaign page') }}</label>
-            <small>{{ _('The NGO always sees your name. Uncheck to appear as an anonymous supporter.') }}</small>
-        </div>
-        <div id="request-review" hidden>
-            <h2 dir="auto" id="review-name"></h2>
-            <p id="review-entry"></p><strong id="review-goal"></strong>
-            <p dir="auto" id="review-message"></p>
-            <p id="review-privacy"></p>
-            <p>{{ _('The NGO reviews your request before publication. The campaign runs for 30 days even if it reaches its goal.') }}</p>
-            <div class="d-flex align-items-center gap-2">
-                <input type="checkbox" id="agree" aria-labelledby="agreement">
-                <span id="agreement">
-                    {% set terms_button %}<button class="btn btn-link p-0" type="button" id="read-terms">{{ _('donation campaign terms') }}</button>{% endset %}
-                    {{ _('I have read and agree to the %s.') | format(terms_button) }}
-                </span>
+    <fieldset id="opportunities" hidden>
+        <legend>{{ _('Select an opportunity or product') }}</legend>
+        <div id="entry-list"></div>
+    </fieldset>
+    <div class="request-layout">
+        <article class="request-preview" id="preview" hidden>
+            <div class="request-photo">
+                <i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i>
+                <img id="preview-image" alt="" hidden>
             </div>
-        </div>
-        <p role="alert" class="text-danger" id="request-error"></p>
-        <div class="d-flex gap-2">
-            <button id="edit-request" hidden type="button" class="btn btn-outline-primary">{{ _('Edit') }}</button>
-            <button id="send-request" class="btn btn-primary flex-grow-1">{{ _('Review request') }}</button>
-        </div>
-    </form>
+            <div class="request-summary">
+                <small class="campaign-kicker">{{ store.name | e }}</small>
+                <h2 id="review-name" dir="auto"></h2>
+                <div id="review-entry"></div>
+                <p id="review-message" dir="auto"></p>
+                <div class="preview-goal"><span>{{ _('Campaign goal') }}</span><strong id="review-goal"></strong></div>
+                <small id="review-privacy"></small>
+            </div>
+        </article>
+        <form hidden id="campaign-form">
+            <fieldset id="request-fields">
+                <label for="request-name">{{ _('Campaign name') }}</label>
+                <input id="request-name" class="form-control" required maxlength="60" dir="auto" placeholder="{{ _('Example: Water in honor of my father') }}">
+                <label for="request-goal">{{ _('Campaign goal') }} <span id="goal-unit"></span></label>
+                <div id="goal-options"></div>
+                <input id="request-goal" class="form-control" required inputmode="numeric" aria-describedby="goal-limit goal-error" placeholder="{{ _('Enter your goal') }}">
+                <small id="goal-limit"></small>
+                <span id="goal-error" class="text-danger" aria-live="polite"></span>
+                <label for="request-message">{{ _('Your message (optional)') }}</label>
+                <textarea id="request-message" class="form-control" rows="3" maxlength="500" dir="auto" placeholder="{{ _('Tell people why you started this campaign') }}"></textarea>
+                <label class="request-check"><input type="checkbox" checked id="show-name"> {{ _('Show my first name on the campaign page') }}</label>
+                <small>{{ _('The NGO always sees your name. Uncheck to appear as an anonymous supporter.') }}</small>
+                <div class="request-note">
+                    {{ _('The NGO reviews your request before publication. The campaign runs for 30 days even if it reaches its goal.') }}
+                    <strong>{{ _('You cannot edit your campaign after submitting it.') }}</strong>
+                </div>
+                <div class="request-check">
+                    <input type="checkbox" required id="agree" aria-labelledby="agreement">
+                    <span id="agreement">
+                        {% set terms_button %}<button class="btn btn-link p-0" type="button" id="read-terms">{{ _('donation campaign terms') }}</button>{% endset %}
+                        {{ _('I have read and agree to the %s.') | format(terms_button) }}
+                    </span>
+                </div>
+                <p role="alert" class="text-danger" id="request-error"></p>
+                <button id="send-request" class="btn btn-primary w-100" type="submit">{{ _('Send for review') }}</button>
+            </fieldset>
+        </form>
+    </div>
     <a class="btn btn-primary" id="my-campaigns" hidden href="{{ '/account/campaigns' | localized_url }}">{{ _('My campaigns') }}</a>
     <dialog id="terms" aria-label="{{ _('Campaign terms') }}">
-        {% include 'components/campaigns/terms.jinja' %}
-        <form method="dialog"><button class="btn btn-primary w-100">{{ _('OK') }}</button></form>
+        <div class="request-terms">{% include 'components/campaigns/terms.jinja' %}</div>
+        <form method="dialog"><button class="btn btn-primary w-100">{{ _('Close') }}</button></form>
     </dialog>
 </main>
 {% endblock %}
@@ -55,12 +68,8 @@
             'sar': _('SAR'),
             'unavailable': _('Campaign requests are unavailable right now.'),
             'retry': _('Unable to complete your request. Please try again.'),
-            'submit': _('Submit request'),
-            'review': _('Review request'),
-            'reviewTitle': _('Review campaign'),
-            'title': _('Create a campaign'),
+            'placeholder': _('Campaign name'),
             'upTo': _('Up to'),
-            'select': _('Select an opportunity or product'),
             'entryUnavailable': _('This entry is unavailable. Select another one.'),
             'enterName': _('Enter a campaign name.'),
             'enterGoal': _('Enter a whole number within the displayed limit.'),

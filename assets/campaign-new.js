@@ -4,45 +4,151 @@
   const ar = document.documentElement.lang.startsWith("ar");
   const t = (key) => window.campaignTexts[key];
   const form = get("campaign-form");
-  const entry = /** @type {HTMLSelectElement} */ (get("entry"));
+  const title = get("request-name");
+  const message = get("request-message");
+  const showName = get("show-name");
+  const picker = get("opportunities");
+  const options = get("goal-options");
   const goal = /** @type {HTMLInputElement} */ (get("request-goal"));
   const status = get("request-status");
   const error = get("request-error");
-  const send = /** @type {HTMLButtonElement} */ (get("send-request"));
-  const edit = /** @type {HTMLButtonElement} */ (get("edit-request"));
   const agree = /** @type {HTMLInputElement} */ (get("agree"));
   const account = "/api/v1/account/campaigns";
-  const selected = () => products.find((product) => product.id === entry.value);
+  let product;
   const nameOf = (item) =>
     item.name[ar ? "ar" : "en"] || item.name.ar || item.name.en;
   const units = (item) => (item.unit === "units" ? t("units") : t("sar"));
   const number = (n) => Number(n).toLocaleString("en-US");
   const unavailable = t("unavailable");
   const retry = t("retry");
-  let products = [];
-  let review = false;
   let sending = false;
 
-  function setStep(next) {
-    review = next;
-    get("request-fields").hidden = next;
-    get("request-review").hidden = edit.hidden = !next;
-    agree.checked = false;
-    agree.required = next;
-    send.disabled = next;
-    send.textContent = next ? t("submit") : t("review");
-    get("request-title").textContent = next ? t("reviewTitle") : t("title");
-    error.textContent = "";
-    (next ? agree : entry).focus();
+  async function photo(item) {
+    try {
+      const res = await fetch(
+        "/api/v1/products/" + encodeURIComponent(item.id),
+      );
+      if (!res.ok) return;
+      const image = (await res.json()).images?.[0]?.image;
+      return image?.thumbnail || image?.small || image?.full_size;
+    } catch {
+      // The campaign can still be created without an image.
+    }
   }
 
-  function showLimit() {
-    const item = selected();
-    get("goal-unit").textContent = item ? "(" + units(item) + ")" : "";
-    get("goal-limit").textContent = item
-      ? t("upTo") + " " + number(item.goal_max) + " " + units(item)
-      : "";
-    error.textContent = "";
+  function displayPhoto(img, url) {
+    img.hidden = !url;
+    if (!url) return;
+    img.onerror = () => {
+      img.hidden = true;
+    };
+    img.src = url;
+  }
+
+  function validGoal() {
+    const value = window.bllorCart.toEnglishDigits(goal.value.trim());
+    const amount = Number(value);
+    return /^\d+$/.test(value) &&
+      Number.isSafeInteger(amount) &&
+      amount > 0 &&
+      amount <= product.goal_max
+      ? amount
+      : null;
+  }
+
+  function updatePreview() {
+    const amount = validGoal();
+    get("review-name").textContent = title.value.trim() || t("placeholder");
+    get("review-message").textContent = message.value.trim();
+    get("review-privacy").textContent = showName.checked
+      ? t("namePublic")
+      : t("nameHidden");
+    get("review-goal").textContent = amount
+      ? number(amount) + " " + units(product)
+      : "—";
+    const invalid = !!goal.value && !amount;
+    goal.setAttribute("aria-invalid", String(invalid));
+    get("goal-error").textContent = invalid ? t("enterGoal") : "";
+    for (const button of options.children)
+      button.setAttribute(
+        "aria-pressed",
+        String(Number(button.value) === amount),
+      );
+  }
+
+  function choose(item, image) {
+    if (product && product.unit !== item.unit) goal.value = "";
+    product = item;
+    agree.checked = false;
+    error.textContent = status.textContent = "";
+    get("review-entry").textContent = nameOf(item);
+    const cover = get("preview-image");
+    cover.hidden = true;
+    image.then((url) => {
+      if (product === item) displayPhoto(cover, url);
+    });
+    get("goal-unit").textContent = "(" + units(item) + ")";
+    get("goal-limit").textContent =
+      t("upTo") + " " + number(item.goal_max) + " " + units(item);
+    const presets = item.unit === "units" ? [1, 5, 10] : [100, 500, 1000];
+    options.replaceChildren();
+    for (const n of new Set(presets.map((n) => Math.min(n, item.goal_max)))) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.value = String(n);
+      button.textContent = number(n);
+      button.onclick = () => {
+        goal.value = String(n);
+        updatePreview();
+      };
+      options.append(button);
+    }
+    get("preview").hidden = form.hidden = false;
+    updatePreview();
+  }
+
+  function listProducts(products) {
+    picker.hidden = false;
+    const list = get("entry-list");
+    const loaders = new WeakMap();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          observer.unobserve(entry.target);
+          loaders.get(entry.target)();
+        }
+      },
+      { root: list },
+    );
+    for (const item of products) {
+      const card = document.createElement("label");
+      const radio = document.createElement("input");
+      radio.type = "radio";
+      radio.name = "opportunity";
+      const image = document.createElement("img");
+      image.alt = "";
+      image.hidden = true;
+      const icon = document.createElement("i");
+      icon.className = "fa-solid fa-hand-holding-heart";
+      icon.setAttribute("aria-hidden", "true");
+      const frame = document.createElement("span");
+      frame.className = "request-photo";
+      frame.append(icon, image);
+      card.append(frame, nameOf(item), radio);
+      let src;
+      const loadPhoto = () => {
+        if (!src) {
+          src = photo(item);
+          src.then((url) => displayPhoto(image, url));
+        }
+        return src;
+      };
+      loaders.set(card, loadPhoto);
+      radio.onchange = () => choose(item, loadPhoto());
+      list.append(card);
+      observer.observe(card);
+    }
   }
 
   async function load() {
@@ -52,24 +158,23 @@
       });
       if (!response.ok) throw new Error(String(response.status));
       const data = await response.json();
-      products = data.available
+      const products = data.available
         ? data.products.filter((item) => item.goal_max > 0)
         : [];
       if (!products.length) {
         status.textContent = unavailable;
         return;
       }
-      entry.add(new Option(t("select"), ""));
-      products.forEach((item) => entry.add(new Option(nameOf(item), item.id)));
       const requested = location.pathname.match(
         /\/campaigns\/new\/([^/]+)/,
       )?.[1];
-      if (requested && products.some((item) => item.id === requested))
-        entry.value = requested;
-      status.textContent =
-        requested && !selected() ? t("entryUnavailable") : "";
-      showLimit();
-      form.hidden = false;
+      const match = products.find((item) => item.id === requested);
+      if (match) {
+        choose(match, photo(match));
+      } else {
+        status.textContent = requested ? t("entryUnavailable") : "";
+        listProducts(products);
+      }
     } catch (e) {
       status.textContent = ["403", "404"].includes(e.message)
         ? unavailable
@@ -77,58 +182,30 @@
     }
   }
 
-  entry.addEventListener("change", showLimit);
-  edit.addEventListener("click", () => setStep(false));
-  agree.addEventListener("change", () => {
-    send.disabled = sending || !agree.checked;
+  form.addEventListener("input", updatePreview);
+  get("read-terms").addEventListener("click", () => {
+    get("terms").showModal();
+    get("terms").querySelector(".request-terms").scrollTop = 0;
   });
-  get("read-terms").addEventListener("click", () =>
-    /** @type {HTMLDialogElement} */ (get("terms")).showModal(),
-  );
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
-    if (sending) return;
-    const product = selected();
-    const name = /** @type {HTMLInputElement} */ (
-      get("request-name")
-    ).value.trim();
-    const value = window.bllorCart.toEnglishDigits(goal.value.trim());
-    const amount = Number(value);
-    if (
-      !product ||
-      !name ||
-      !/^\d+$/.test(value) ||
-      !Number.isSafeInteger(amount) ||
-      amount <= 0 ||
-      amount > product.goal_max
-    ) {
-      if (review) setStep(false);
+    if (sending || !product || !agree.checked) return;
+    const name = title.value.trim();
+    const amount = validGoal();
+    if (!name || !amount) {
       error.textContent = !name ? t("enterName") : t("enterGoal");
+      (name ? goal : title).focus();
       return;
     }
     const payload = {
       product_id: product.id,
       goal: amount,
       name,
-      message: /** @type {HTMLTextAreaElement} */ (
-        get("request-message")
-      ).value.trim(),
-      show_first_name: /** @type {HTMLInputElement} */ (get("show-name"))
-        .checked,
+      message: message.value.trim(),
+      show_first_name: showName.checked,
     };
-    if (!review) {
-      get("review-name").textContent = name;
-      get("review-entry").textContent = nameOf(product);
-      get("review-goal").textContent = number(amount) + " " + units(product);
-      get("review-message").textContent = payload.message;
-      get("review-privacy").textContent = payload.show_first_name
-        ? t("namePublic")
-        : t("nameHidden");
-      setStep(true);
-      return;
-    }
-    if (!agree.checked) return;
-    sending = send.disabled = edit.disabled = agree.disabled = true;
+    error.textContent = "";
+    sending = picker.disabled = get("request-fields").disabled = true;
     try {
       const csrf = document.cookie.match(/(?:^|;\s*)csrftoken=([^;]+)/);
       const response = await fetch(account, {
@@ -143,7 +220,7 @@
       const result = await response.json();
       if (!response.ok || !result.id) {
         if ([400, 403, 404, 409, 422].includes(response.status)) {
-          setStep(false);
+          agree.checked = false;
           error.textContent =
             typeof result.detail === "string"
               ? result.detail
@@ -152,7 +229,8 @@
         }
         throw new Error();
       }
-      form.hidden = true;
+      picker.hidden = form.hidden = true;
+      get("preview").classList.add("request-sent");
       get("request-title").textContent = t("pendingTitle");
       status.textContent = t("pending");
       get("my-campaigns").hidden = false;
@@ -161,8 +239,7 @@
       error.textContent = t("unconfirmed");
       get("my-campaigns").hidden = false;
     } finally {
-      sending = edit.disabled = agree.disabled = false;
-      send.disabled = review && !agree.checked;
+      sending = picker.disabled = get("request-fields").disabled = false;
     }
   });
   load();
