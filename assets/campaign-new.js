@@ -146,14 +146,23 @@
     "وصف الحملة (اختياري)",
     "Campaign description (optional)",
   );
-  const terms = get("terms").querySelector(".request-terms");
+  const dialog = /** @type {HTMLDialogElement} */ (get("terms"));
+  const terms = dialog.querySelector(".request-terms");
   const link = get("read-terms");
-  link.replaceWith(document.createTextNode(link.textContent));
-  recap.className = "request-recap";
+  link.setAttribute("aria-haspopup", "dialog");
+  link.setAttribute("aria-controls", dialog.id);
   terms.setAttribute("tabindex", "0");
-  terms.setAttribute("aria-label", tr("شروط الحملة", "Campaign terms"));
-  review.append(recap, terms);
-  get("terms").remove();
+  dialog.querySelector("form button").textContent = tr("إغلاق", "Close");
+  link.onclick = () => {
+    dialog.showModal();
+    terms.scrollTop = 0;
+    dialog.scrollTop = 0;
+  };
+  recap.className = "preview-goal";
+  const goalLabel = document.createElement("span");
+  goalLabel.textContent = tr("هدف الحملة", "Campaign goal");
+  const goalValue = document.createElement("strong");
+  recap.append(goalLabel, goalValue);
   fields.querySelector(".request-note").textContent = tr(
     "تراجع الجمعية حملتك قبل النشر، ومدتها 30 يومًا. ما تقدر تعدّلها بعد الإرسال.",
     "The charity reviews your campaign before it goes live for 30 days. You can’t edit it after submission.",
@@ -185,7 +194,7 @@
   panel.className = "campaign-panel";
   panel.append(raised, donate);
   summary.querySelector(".preview-goal").remove();
-  summary.append(privacy, get("review-message"));
+  summary.append(privacy, get("review-message"), recap);
   preview.append(panel);
   const consentError = document.createElement("small");
   consentError.id = "consent-error";
@@ -236,27 +245,22 @@
     root.dataset.stage = toReview ? "review" : "edit";
     step.hidden = false;
     counter.textContent = toReview
-      ? tr("٢ من ٢ · الشروط", "2 of 2 · Terms")
+      ? tr("٢ من ٢ · المراجعة", "2 of 2 · Review")
       : tr("١ من ٢ · بيانات الحملة", "1 of 2 · Campaign details");
     heading.textContent = toReview
-      ? tr("شروط إنشاء الحملة", "Campaign terms")
+      ? tr("معاينة حملتك", "Campaign preview")
       : tr("إنشاء حملة", "Create a campaign");
     picker.hidden = toReview || !get("entry-list").childElementCount;
-    preview.hidden = toReview || !picker.hidden;
+    preview.hidden = !toReview && !picker.hidden;
     root.scrollTop = 0;
     if (toReview) {
-      const name = document.createElement("strong");
-      name.textContent = title.value.trim();
-      recap.replaceChildren(
-        name,
-        nameOf(product) + " · " + get("review-goal").textContent,
-      );
+      updatePreview();
+      goalValue.textContent = get("review-goal").textContent;
     }
     clearConsentError();
     edit.hidden = next.hidden = toReview;
     back.hidden = review.hidden = !toReview;
     next.disabled = toReview;
-    if (toReview) terms.scrollTop = 0;
     agree.required = toReview;
     agree.checked = false;
     error.textContent = "";
@@ -537,6 +541,7 @@
       step.hidden = picker.hidden = form.hidden = true;
       root.dataset.stage = "sent";
       preview.hidden = badge.hidden = false;
+      recap.remove();
       panel.prepend(entry);
       message.hidden = true;
       messageLabel.setAttribute("hidden", "");
