@@ -539,6 +539,19 @@
         }
         throw new Error();
       }
+      // Keep the receipt on older storefront SDKs without the My campaigns flow.
+      if (document.documentElement.dataset.accountCampaigns === "supported") {
+        try {
+          sessionStorage.setItem("zid:submitted-campaign", String(result.id));
+          const destination = /** @type {HTMLAnchorElement} */ (
+            get("my-campaigns")
+          );
+          location.replace(destination.href + "#submitted");
+          return;
+        } catch {
+          // A blocked storage write or navigation must not prompt a second submission.
+        }
+      }
       step.hidden = picker.hidden = form.hidden = true;
       root.dataset.stage = "sent";
       preview.hidden = badge.hidden = false;
