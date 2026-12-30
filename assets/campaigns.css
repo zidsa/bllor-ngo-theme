@@ -366,3 +366,92 @@ body:has(.ngo-campaign) [data-quick-donation] {
     min-height: 80px;
   }
 }
+
+.campaign-request[data-stage] {
+  max-width: 620px;
+  padding: clamp(16px, 4vw, 32px);
+  background: white;
+  border-radius: 22px;
+  width: calc(100% - 24px);
+}
+.campaign-request[data-stage] .request-layout:has(form:not([hidden])) {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 16px;
+}
+.campaign-request[data-stage] .request-preview:not(.request-sent) {
+  position: static;
+  display: block;
+}
+.campaign-request .request-steps {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #596579;
+  font-size: 14px;
+  min-height: 42px;
+  scroll-margin-top: 100px;
+  padding-bottom: 6px;
+  border-bottom: 4px solid var(--primaryColor);
+}
+.campaign-request[data-stage="edit"] .request-steps {
+  border-image: linear-gradient(
+      to left,
+      var(--primaryColor) 49%,
+      transparent 49% 51%,
+      #e8ebf0 51%
+    )
+    1;
+}
+[dir="ltr"] .campaign-request[data-stage="edit"] .request-steps {
+  border-image: linear-gradient(
+      to right,
+      var(--primaryColor) 49%,
+      transparent 49% 51%,
+      #e8ebf0 51%
+    )
+    1;
+}
+.campaign-request[data-stage="edit"] .request-preview:not(.request-sent) {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  align-items: center;
+  background: #f7f9fc;
+}
+.campaign-request[data-stage="edit"] .request-photo {
+  height: 80px;
+}
+.campaign-request[data-stage="edit"] .request-summary {
+  padding: 10px 14px;
+}
+.campaign-request[data-stage="edit"]
+  .request-summary
+  > :not(.campaign-kicker, #review-entry),
+.campaign-request[data-stage="review"] #opportunities {
+  display: none;
+}
+.campaign-request[data-stage="review"] .request-preview .request-photo {
+  height: clamp(135px, 34vw, 185px);
+}
+.campaign-request[data-stage] h1 {
+  font-size: clamp(21px, 4vw, 27px);
+}
+.campaign-request[data-stage] summary {
+  cursor: pointer;
+  color: var(--primaryColor);
+  padding: 12px 0;
+}
+.campaign-request[data-stage] #request-error:empty {
+  display: none;
+}
+.campaign-request[data-stage] #request-fields .visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.campaign-request[data-stage] #request-fields button[type="submit"] {
+  margin-top: 16px;
+}

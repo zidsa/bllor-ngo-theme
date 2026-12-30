@@ -1,6 +1,6 @@
 {% extends "layout.jinja" %}
 {% block top_links %}
-    <link rel="stylesheet" href="{{ 'campaigns.css' | asset_url | replace('?v=v1.1.0', '?v=v1.1.0-create-1d56267') }}">
+    <link rel="stylesheet" href="{{ 'campaigns.css' | asset_url | replace('?v=v1.1.0', '?v=v1.1.0-create-steps-30a') }}">
 {% endblock %}
 {% block content %}
 <main class="ngo-campaign campaign-request">
@@ -81,5 +81,5 @@
             'unconfirmed': _('Check My campaigns before retrying. Submission could not be confirmed.')
         } | tojson }};
     </script>
-    <script defer src="{{ 'campaign-new.js' | asset_url | replace('?v=v1.1.0', '?v=v1.1.0-create-1d56267') }}"></script>
+    <script defer src="{{ 'campaign-new.js' | asset_url | replace('?v=v1.1.0', '?v=v1.1.0-create-steps-30a') }}"></script>
 {% endblock %}

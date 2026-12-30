@@ -10,10 +10,10 @@
 
   function upgradeTwoStepForm() {
     const main = form.closest(".campaign-request");
-    const fields = get("request-fields");
+    const fields = /** @type {HTMLFieldSetElement} */ (get("request-fields"));
     const review = get("request-review");
     const send = get("send-request");
-    const terms = get("terms");
+    const terms = /** @type {HTMLDialogElement} */ (get("terms"));
     const label = (id) => form.querySelector('label[for="' + id + '"]');
     window.campaignTexts.placeholder = label("request-name").textContent;
     form.insertAdjacentHTML(
@@ -34,7 +34,9 @@
         </article>
       </div>`,
     );
-    get("opportunities").querySelector("legend").textContent = t("select");
+    /** @type {HTMLFieldSetElement} */ (get("opportunities")).querySelector(
+      "legend",
+    ).textContent = t("select");
     const summary = get("preview").querySelector(".request-summary");
     summary.prepend(
       main.querySelector(".campaign-kicker"),
@@ -67,8 +69,9 @@
       ? "بعد الإرسال لن تتمكن من تعديل بيانات الحملة."
       : "You cannot edit your campaign after submitting it.";
     note.append(warning);
-    get("agree").required = true;
-    const agreement = get("agree").parentElement;
+    /** @type {HTMLInputElement} */ (get("agree")).required = true;
+    const agreement = /** @type {HTMLInputElement} */ (get("agree"))
+      .parentElement;
     agreement.className = "request-check";
     send.className = "btn btn-primary w-100";
     send.textContent = ar ? "إرسال للجمعية للمراجعة" : "Send for review";
@@ -92,10 +95,10 @@
     terms.append(body, close);
   }
 
-  const title = get("request-name");
-  const message = get("request-message");
-  const showName = get("show-name");
-  const picker = get("opportunities");
+  const title = /** @type {HTMLInputElement} */ (get("request-name"));
+  const message = /** @type {HTMLTextAreaElement} */ (get("request-message"));
+  const showName = /** @type {HTMLInputElement} */ (get("show-name"));
+  const picker = /** @type {HTMLFieldSetElement} */ (get("opportunities"));
   const options = get("goal-options");
   const goal = /** @type {HTMLInputElement} */ (get("request-goal"));
   const status = get("request-status");
@@ -110,6 +113,72 @@
   const unavailable = t("unavailable");
   const retry = t("retry");
   let sending = false;
+
+  // Enhance both cached and current templates after normalizing their fields.
+  const root = /** @type {HTMLElement} */ (form.closest(".campaign-request"));
+  const heading = get("request-title");
+  const fields = /** @type {HTMLFieldSetElement} */ (get("request-fields"));
+  const edit = document.createElement("div");
+  const review = document.createElement("div");
+  const next = document.createElement("button");
+  const back = document.createElement("button");
+  const step = document.createElement("div");
+  const counter = document.createElement("span");
+  const details = document.createElement("details");
+  const summary = document.createElement("summary");
+  const messageLabel = fields.querySelector('label[for="request-message"]');
+  summary.textContent = messageLabel.textContent;
+  messageLabel.classList.add("visually-hidden");
+  messageLabel.before(details);
+  details.append(summary, messageLabel, message);
+  let reviewing = false;
+  let group = edit;
+  for (const child of Array.from(fields.children)) {
+    if (child.contains(showName)) group = review;
+    if (child !== error) group.append(child);
+  }
+  next.type = "submit";
+  next.className = "btn btn-primary w-100";
+  next.textContent = ar ? "معاينة الحملة" : "Preview campaign";
+  back.type = "button";
+  back.className = "btn btn-link";
+  back.textContent = ar ? "تعديل" : "Edit";
+  back.onclick = () => switchStep(false);
+  step.className = "request-steps";
+  step.hidden = true;
+  step.append(counter, back);
+  heading.before(step);
+  heading.tabIndex = -1;
+  fields.replaceChildren(edit, error, next, review);
+  function switchStep(toReview, focus = true) {
+    reviewing = toReview;
+    root.dataset.stage = toReview ? "review" : "edit";
+    step.hidden = false;
+    counter.textContent = ar
+      ? toReview
+        ? "إنشاء حملة · ٢ من ٢"
+        : "إنشاء حملة · ١ من ٢"
+      : toReview
+        ? "Create campaign · 2 of 2"
+        : "Create campaign · 1 of 2";
+    heading.textContent = toReview
+      ? ar
+        ? "كذا بتظهر حملتك"
+        : "Preview your campaign"
+      : ar
+        ? "سمّ حملتك وحدّد هدفك"
+        : "Name your campaign and set a goal";
+    edit.hidden = next.hidden = toReview;
+    back.hidden = review.hidden = !toReview;
+    next.disabled = toReview;
+    agree.required = toReview;
+    agree.checked = false;
+    error.textContent = "";
+    if (focus) {
+      heading.focus({ preventScroll: true });
+      step.scrollIntoView({ block: "start" });
+    }
+  }
 
   async function photo(item) {
     try {
@@ -160,7 +229,7 @@
     for (const button of options.children)
       button.setAttribute(
         "aria-pressed",
-        String(Number(button.value) === amount),
+        String(Number(button.getAttribute("value")) === amount),
       );
   }
 
@@ -192,6 +261,7 @@
       options.append(button);
     }
     get("preview").hidden = form.hidden = false;
+    switchStep(false, false);
     updatePreview();
   }
 
@@ -272,19 +342,24 @@
 
   form.addEventListener("input", updatePreview);
   get("read-terms").addEventListener("click", () => {
-    get("terms").showModal();
-    get("terms").querySelector(".request-terms").scrollTop = 0;
+    /** @type {HTMLDialogElement} */ (get("terms")).showModal();
+    /** @type {HTMLDialogElement} */ (get("terms")).querySelector(
+      ".request-terms",
+    ).scrollTop = 0;
   });
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
-    if (sending || !product || !agree.checked) return;
+    if (sending || !product) return;
     const name = title.value.trim();
     const amount = validGoal();
     if (!name || !amount) {
+      if (reviewing) switchStep(false);
       error.textContent = !name ? t("enterName") : t("enterGoal");
       (name ? goal : title).focus();
       return;
     }
+    if (!reviewing) return switchStep(true);
+    if (!agree.checked) return;
     const payload = {
       product_id: product.id,
       goal: amount,
@@ -293,7 +368,11 @@
       show_first_name: showName.checked,
     };
     error.textContent = "";
-    sending = picker.disabled = get("request-fields").disabled = true;
+    sending =
+      back.disabled =
+      picker.disabled =
+      /** @type {HTMLFieldSetElement} */ (get("request-fields")).disabled =
+        true;
     try {
       const csrf = document.cookie.match(/(?:^|;\s*)csrftoken=([^;]+)/);
       const response = await fetch(account, {
@@ -317,7 +396,8 @@
         }
         throw new Error();
       }
-      picker.hidden = form.hidden = true;
+      step.hidden = picker.hidden = form.hidden = true;
+      delete root.dataset.stage;
       get("preview").classList.add("request-sent");
       get("request-title").textContent = t("pendingTitle");
       status.textContent = t("pending");
@@ -327,7 +407,11 @@
       error.textContent = t("unconfirmed");
       get("my-campaigns").hidden = false;
     } finally {
-      sending = picker.disabled = get("request-fields").disabled = false;
+      sending =
+        back.disabled =
+        picker.disabled =
+        /** @type {HTMLFieldSetElement} */ (get("request-fields")).disabled =
+          false;
     }
   });
   load();
