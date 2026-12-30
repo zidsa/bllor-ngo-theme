@@ -70,7 +70,6 @@
       .parentElement;
     agreement.className = "request-check";
     send.className = "btn btn-primary w-100";
-    send.textContent = ar ? "إرسال للجمعية للمراجعة" : "Send for review";
     const group = document.createElement("fieldset");
     group.id = "request-fields";
     group.append(
@@ -131,16 +130,18 @@
   const recap = document.createElement("div");
   let firstName = "";
   const tr = (arabic, english) => (ar ? arabic : english);
-  // Strings absent from the original cached template must also work before its refresh.
+  // Cached templates use dir=auto, which starts empty fields in LTR even on Arabic pages.
+  for (const field of [title, goal, message]) field.dir = ar ? "rtl" : "ltr";
   title.placeholder = tr(
     "مثال: سقيا عن والدي",
     "Example: Water in honor of my father",
   );
-  goal.placeholder = tr("اكتب هدفك", "Enter your goal");
+  goal.placeholder = tr("أدخل هدف الحملة", "Enter your goal");
   message.placeholder = tr(
-    "اكتب كلمة لمن يشاركك الأجر…",
-    "Tell others why this campaign matters to you…",
+    "اكتب وصفًا مختصرًا لحملتك",
+    "Briefly describe your campaign",
   );
+  send.textContent = tr("إرسال الطلب للمراجعة", "Send for review");
   message.rows = 2;
   messageLabel.textContent = tr(
     "وصف الحملة (اختياري)",
@@ -164,7 +165,7 @@
   const goalValue = document.createElement("strong");
   recap.append(goalLabel, goalValue);
   fields.querySelector(".request-note").textContent = tr(
-    "تراجع الجمعية حملتك قبل النشر، ومدتها 30 يومًا. ما تقدر تعدّلها بعد الإرسال.",
+    "تراجع الجمعية طلبك قبل النشر. تستمر الحملة 30 يومًا من تاريخ نشرها. لا يمكنك تعديلها بعد الإرسال.",
     "The charity reviews your campaign before it goes live for 30 days. You can’t edit it after submission.",
   );
   badge.textContent = tr("بانتظار المراجعة", "Pending review");
@@ -225,10 +226,10 @@
   }
   next.type = "submit";
   next.className = "btn btn-primary w-100";
-  next.textContent = tr("التالي", "Next");
+  next.textContent = tr("معاينة الحملة", "Preview campaign");
   back.type = "button";
   back.className = "btn btn-link";
-  back.textContent = ar ? "تعديل" : "Edit";
+  back.textContent = tr("تعديل البيانات", "Edit details");
   back.onclick = () => switchStep(false);
   step.className = "request-steps";
   step.hidden = true;
@@ -550,7 +551,7 @@
         "The charity received your request",
       );
       status.textContent = tr(
-        "تراجع الجمعية حملتك. تابع النتيجة من «حملاتي»، وبعد النشر تقدر تشارك الرابط.",
+        "تابع حالة طلبك من «حملاتي». يمكنك مشاركة رابط الحملة بعد نشرها.",
         "The charity will review your campaign. Check My campaigns for the result and share your link once published.",
       );
       status.after(get("my-campaigns"));

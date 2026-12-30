@@ -510,6 +510,10 @@ body:has(.ngo-campaign) [data-quick-donation] {
 .campaign-request .request-terms p:first-child {
   font-size: 20px;
 }
+.campaign-request #campaign-form .form-control,
+.campaign-request #campaign-form .form-control::placeholder {
+  text-align: start;
+}
 .campaign-request[data-stage] #request-message {
   min-height: 74px;
 }

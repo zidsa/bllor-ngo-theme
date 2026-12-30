@@ -519,10 +519,10 @@ msgid "Enter your goal"
 msgstr "أدخل هدف الحملة"
 
 msgid "Tell people why you started this campaign"
-msgstr "شارك من تحب سبب إطلاقك للحملة"
+msgstr "اكتب وصفًا مختصرًا لحملتك"
 
 msgid "You cannot edit your campaign after submitting it."
 msgstr "بعد الإرسال لن تتمكن من تعديل بيانات الحملة."
 
 msgid "Send for review"
-msgstr "إرسال للجمعية للمراجعة"
+msgstr "إرسال الطلب للمراجعة"

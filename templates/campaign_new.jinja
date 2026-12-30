@@ -1,6 +1,6 @@
 {% extends "layout.jinja" %}
 {% block top_links %}
-    <link rel="stylesheet" href="{{ 'campaigns.css' | asset_url | replace('?v=v1.1.0', '?v=v1.1.0-create-preview-30d') }}">
+    <link rel="stylesheet" href="{{ 'campaigns.css' | asset_url | replace('?v=v1.1.0', '?v=v1.1.0-create-rtl-30e') }}">
 {% endblock %}
 {% block content %}
 <main class="ngo-campaign campaign-request">
@@ -28,13 +28,13 @@
         <form hidden id="campaign-form">
             <fieldset id="request-fields">
                 <label for="request-name">{{ _('Campaign name') }}</label>
-                <input id="request-name" class="form-control" required maxlength="60" dir="auto" placeholder="{{ _('Example: Water in honor of my father') }}">
+                <input id="request-name" class="form-control" required maxlength="60" placeholder="{{ _('Example: Water in honor of my father') }}">
                 <label for="request-goal">{{ _('Campaign goal') }} <span id="goal-unit"></span></label>
                 <input id="request-goal" class="form-control" required inputmode="numeric" aria-describedby="goal-limit goal-error" placeholder="{{ _('Enter your goal') }}">
                 <small id="goal-limit"></small>
                 <span id="goal-error" class="text-danger" aria-live="polite"></span>
                 <label for="request-message">{{ _('Your message (optional)') }}</label>
-                <textarea id="request-message" class="form-control" rows="3" maxlength="500" dir="auto" placeholder="{{ _('Tell people why you started this campaign') }}"></textarea>
+                <textarea id="request-message" class="form-control" rows="3" maxlength="500" placeholder="{{ _('Tell people why you started this campaign') }}"></textarea>
                 <label class="request-check"><input type="checkbox" checked id="show-name"> {{ _('Show my first name on the campaign page') }}</label>
                 <small>{{ _('The NGO always sees your name. Uncheck to appear as an anonymous supporter.') }}</small>
                 <div class="request-note">
@@ -80,5 +80,5 @@
             'unconfirmed': _('Check My campaigns before retrying. Submission could not be confirmed.')
         } | tojson }};
     </script>
-    <script defer src="{{ 'campaign-new.js' | asset_url | replace('?v=v1.1.0', '?v=v1.1.0-create-preview-30d') }}"></script>
+    <script defer src="{{ 'campaign-new.js' | asset_url | replace('?v=v1.1.0', '?v=v1.1.0-create-rtl-30e') }}"></script>
 {% endblock %}
