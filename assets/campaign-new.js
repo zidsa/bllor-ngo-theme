@@ -50,10 +50,6 @@
     summary.append(get("review-privacy"));
     label("entry").remove();
     get("entry").remove();
-    get("request-goal").insertAdjacentHTML(
-      "beforebegin",
-      '<div id="goal-options"></div>',
-    );
     get("goal-limit").insertAdjacentHTML(
       "afterend",
       '<span id="goal-error" class="text-danger" aria-live="polite"></span>',
@@ -99,7 +95,7 @@
   const message = /** @type {HTMLTextAreaElement} */ (get("request-message"));
   const showName = /** @type {HTMLInputElement} */ (get("show-name"));
   const picker = /** @type {HTMLFieldSetElement} */ (get("opportunities"));
-  const options = get("goal-options");
+  get("goal-options")?.remove();
   const goal = /** @type {HTMLInputElement} */ (get("request-goal"));
   const status = get("request-status");
   const error = get("request-error");
@@ -132,7 +128,7 @@
   const privacy = get("review-privacy");
   const raised = document.createElement("div");
   const badge = document.createElement("span");
-  const choices = document.createElement("div");
+  const recap = document.createElement("div");
   let firstName = "";
   const tr = (arabic, english) => (ar ? arabic : english);
   // Strings absent from the original cached template must also work before its refresh.
@@ -146,44 +142,22 @@
     "Tell others why this campaign matters to you…",
   );
   message.rows = 2;
-  get("terms").querySelector("form button").textContent = tr("إغلاق", "Close");
+  messageLabel.textContent = tr(
+    "وصف الحملة (اختياري)",
+    "Campaign description (optional)",
+  );
+  const terms = get("terms").querySelector(".request-terms");
+  const link = get("read-terms");
+  link.replaceWith(document.createTextNode(link.textContent));
+  recap.className = "request-recap";
+  terms.setAttribute("tabindex", "0");
+  terms.setAttribute("aria-label", tr("شروط الحملة", "Campaign terms"));
+  review.append(recap, terms);
+  get("terms").remove();
   fields.querySelector(".request-note").textContent = tr(
     "تراجع الجمعية حملتك قبل النشر، ومدتها 30 يومًا. ما تقدر تعدّلها بعد الإرسال.",
     "The charity reviews your campaign before it goes live for 30 days. You can’t edit it after submission.",
   );
-  const purposes = ar
-    ? ["عن والدي", "عن والدتي", "عن متوفى", "اسم من عندي"]
-    : ["My father", "My mother", "In memory", "My own title"];
-  const suggestions = ar
-    ? ["صدقة عن والدي", "صدقة عن والدتي", "صدقة عن فقيد غالٍ", ""]
-    : [
-        "In honor of my father",
-        "In honor of my mother",
-        "In memory of a loved one",
-        "",
-      ];
-  choices.className = "dedications";
-  choices.setAttribute("role", "group");
-  choices.setAttribute("aria-labelledby", "request-title");
-  let customName = false;
-  title.addEventListener("input", () => {
-    customName = !!title.value.trim();
-  });
-  purposes.forEach((text, i) => {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.textContent = text;
-    button.setAttribute("aria-pressed", "false");
-    button.onclick = () => {
-      for (const child of choices.children)
-        child.setAttribute("aria-pressed", String(child === button));
-      if (!customName) title.value = suggestions[i];
-      title.focus();
-      updatePreview();
-    };
-    choices.append(button);
-  });
-  fields.prepend(choices);
   badge.textContent = tr("بانتظار المراجعة", "Pending review");
   badge.className = "pending-badge";
   badge.hidden = true;
@@ -211,7 +185,7 @@
   panel.className = "campaign-panel";
   panel.append(raised, donate);
   summary.querySelector(".preview-goal").remove();
-  summary.append(privacy, messageLabel, message, get("review-message"));
+  summary.append(privacy, get("review-message"));
   preview.append(panel);
   const consentError = document.createElement("small");
   consentError.id = "consent-error";
@@ -237,12 +211,12 @@
   let reviewing = false;
   let group = edit;
   for (const child of Array.from(fields.children)) {
-    if (child.contains(showName)) group = review;
+    if (child.classList.contains("request-note")) group = review;
     if (child !== error) group.append(child);
   }
   next.type = "submit";
   next.className = "btn btn-primary w-100";
-  next.textContent = tr("شف حملتك", "Preview your campaign");
+  next.textContent = tr("التالي", "Next");
   back.type = "button";
   back.className = "btn btn-link";
   back.textContent = ar ? "تعديل" : "Edit";
@@ -261,28 +235,28 @@
     reviewing = toReview;
     root.dataset.stage = toReview ? "review" : "edit";
     step.hidden = false;
-    counter.textContent = ar
-      ? toReview
-        ? "إنشاء حملة · ٢ من ٢"
-        : "إنشاء حملة · ١ من ٢"
-      : toReview
-        ? "Create campaign · 2 of 2"
-        : "Create campaign · 1 of 2";
+    counter.textContent = toReview
+      ? tr("٢ من ٢ · الشروط", "2 of 2 · Terms")
+      : tr("١ من ٢ · بيانات الحملة", "1 of 2 · Campaign details");
     heading.textContent = toReview
-      ? tr("كذا بتظهر حملتك", "Your campaign preview")
-      : tr("لمين هذه الحملة؟", "Who is this campaign for?");
+      ? tr("شروط إنشاء الحملة", "Campaign terms")
+      : tr("إنشاء حملة", "Create a campaign");
+    picker.hidden = toReview || !get("entry-list").childElementCount;
+    preview.hidden = toReview || !picker.hidden;
+    root.scrollTop = 0;
     if (toReview) {
-      step.after(heading);
-      root.scrollTop = 0;
-      panel.prepend(entry);
-    } else {
-      edit.prepend(heading);
-      summary.prepend(entry);
+      const name = document.createElement("strong");
+      name.textContent = title.value.trim();
+      recap.replaceChildren(
+        name,
+        nameOf(product) + " · " + get("review-goal").textContent,
+      );
     }
     clearConsentError();
     edit.hidden = next.hidden = toReview;
     back.hidden = review.hidden = !toReview;
     next.disabled = toReview;
+    if (toReview) terms.scrollTop = 0;
     agree.required = toReview;
     agree.checked = false;
     error.textContent = "";
@@ -348,6 +322,7 @@
   }
 
   function updatePreview() {
+    if (!product) return;
     const amount = validGoal();
     get("review-name").textContent = title.value.trim() || t("placeholder");
     get("review-message").textContent = message.value.trim();
@@ -358,15 +333,11 @@
     const invalid = !!goal.value && !amount;
     goal.setAttribute("aria-invalid", String(invalid));
     get("goal-error").textContent = invalid ? t("enterGoal") : "";
-    for (const button of options.children)
-      button.setAttribute(
-        "aria-pressed",
-        String(Number(button.getAttribute("value")) === amount),
-      );
   }
 
   function choose(item, image) {
     product = item;
+    goal.disabled = false;
     agree.checked = false;
     error.textContent = status.textContent = "";
     entry.textContent = nameOf(item);
@@ -387,19 +358,6 @@
     });
     get("goal-unit").textContent = "(" + units(item) + ")";
     raised.querySelector("strong").textContent = "0 " + units(item);
-    const presets = item.unit === "units" ? [1, 5, 10] : [100, 500, 1000];
-    options.replaceChildren();
-    for (const n of new Set(presets.map((n) => Math.min(n, item.goal_max)))) {
-      const button = document.createElement("button");
-      button.type = "button";
-      button.value = String(n);
-      button.textContent = number(n);
-      button.onclick = () => {
-        goal.value = String(n);
-        updatePreview();
-      };
-      options.append(button);
-    }
     get("preview").hidden = form.hidden = false;
     switchStep(false, false);
     updatePreview();
@@ -408,6 +366,12 @@
   function listProducts(products) {
     picker.hidden = false;
     const list = get("entry-list");
+    form.hidden = false;
+    goal.disabled = true;
+    picker.querySelector("legend").textContent = tr(
+      "اختر فرصة التبرع",
+      "Choose an opportunity",
+    );
     const loaders = new WeakMap();
     const observer = new IntersectionObserver(
       (entries) => {
@@ -443,10 +407,41 @@
         return src;
       };
       loaders.set(card, loadPhoto);
-      radio.onchange = () => choose(item, loadPhoto());
+      radio.onchange = () => {
+        choose(item, loadPhoto());
+        refresh();
+      };
       list.append(card);
       observer.observe(card);
     }
+    let expanded = false;
+    const more = document.createElement("button");
+    more.type = "button";
+    more.className = "btn btn-link";
+    more.setAttribute("aria-controls", list.id);
+    if (products.length > 3) list.after(more);
+    function refresh() {
+      const cards = Array.from(list.children);
+      const selected = cards.findIndex(
+        (card) => card.querySelector("input").checked,
+      );
+      cards.forEach((card, i) => {
+        card.toggleAttribute(
+          "hidden",
+          !expanded && i !== selected && i >= (selected >= 3 ? 2 : 3),
+        );
+      });
+      more.textContent = expanded
+        ? tr("عرض أقل", "Show less")
+        : tr("عرض الكل", "View all") + " (" + products.length + ")";
+      more.setAttribute("aria-expanded", String(expanded));
+    }
+    more.onclick = () => {
+      expanded = !expanded;
+      refresh();
+    };
+    refresh();
+    switchStep(false, false);
   }
 
   async function load() {
@@ -481,16 +476,17 @@
   }
 
   form.addEventListener("input", updatePreview);
-  message.addEventListener("input", updatePreview);
-  get("read-terms").addEventListener("click", () => {
-    /** @type {HTMLDialogElement} */ (get("terms")).showModal();
-    /** @type {HTMLDialogElement} */ (get("terms")).querySelector(
-      ".request-terms",
-    ).scrollTop = 0;
-  });
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
-    if (sending || !product) return;
+    if (sending) return;
+    if (!product) {
+      status.textContent = tr(
+        "اختر فرصة التبرع أولًا",
+        "Select a donation opportunity first",
+      );
+      picker.querySelector("input").focus();
+      return;
+    }
     const name = title.value.trim();
     const amount = validGoal();
     if (!name || !amount) {
@@ -540,7 +536,8 @@
       }
       step.hidden = picker.hidden = form.hidden = true;
       root.dataset.stage = "sent";
-      badge.hidden = false;
+      preview.hidden = badge.hidden = false;
+      panel.prepend(entry);
       message.hidden = true;
       messageLabel.setAttribute("hidden", "");
       heading.textContent = tr(

@@ -1,6 +1,6 @@
 {% extends "layout.jinja" %}
 {% block top_links %}
-    <link rel="stylesheet" href="{{ 'campaigns.css' | asset_url | replace('?v=v1.1.0', '?v=v1.1.0-create-dedication-30b') }}">
+    <link rel="stylesheet" href="{{ 'campaigns.css' | asset_url | replace('?v=v1.1.0', '?v=v1.1.0-create-details-30c') }}">
 {% endblock %}
 {% block content %}
 <main class="ngo-campaign campaign-request">
@@ -30,7 +30,6 @@
                 <label for="request-name">{{ _('Campaign name') }}</label>
                 <input id="request-name" class="form-control" required maxlength="60" dir="auto" placeholder="{{ _('Example: Water in honor of my father') }}">
                 <label for="request-goal">{{ _('Campaign goal') }} <span id="goal-unit"></span></label>
-                <div id="goal-options"></div>
                 <input id="request-goal" class="form-control" required inputmode="numeric" aria-describedby="goal-limit goal-error" placeholder="{{ _('Enter your goal') }}">
                 <small id="goal-limit"></small>
                 <span id="goal-error" class="text-danger" aria-live="polite"></span>
@@ -81,5 +80,5 @@
             'unconfirmed': _('Check My campaigns before retrying. Submission could not be confirmed.')
         } | tojson }};
     </script>
-    <script defer src="{{ 'campaign-new.js' | asset_url | replace('?v=v1.1.0', '?v=v1.1.0-create-dedication-30b') }}"></script>
+    <script defer src="{{ 'campaign-new.js' | asset_url | replace('?v=v1.1.0', '?v=v1.1.0-create-details-30c') }}"></script>
 {% endblock %}

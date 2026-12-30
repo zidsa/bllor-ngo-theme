@@ -4,6 +4,14 @@
     <h1 class="d-none">{{ store.name | e }}</h1>
     {% set home_sections %}{% template_components %}{% endset %}
     <div class="home">
+        {% if safeget(store, 'settings.checkout.is_supporter_campaigns_enabled', false) %}
+            <div class="container py-3 text-center">
+                <a class="btn btn-primary rounded-pill px-4" href="{{ '/campaigns/new' | localized_url }}">
+                    <i class="fa-solid fa-plus me-1" aria-hidden="true"></i>
+                    {{ _('Create a campaign') }}
+                </a>
+            </div>
+        {% endif %}
         {% if home_sections | trim %}
             {{ home_sections }}
         {% else %}
