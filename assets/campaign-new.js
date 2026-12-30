@@ -4,6 +4,94 @@
   const ar = document.documentElement.lang.startsWith("ar");
   const t = (key) => window.campaignTexts[key];
   const form = get("campaign-form");
+  // A cached two-step template can outlive its unversioned script on Bllor.
+  // Reuse its translated fields, consent and terms until the template refreshes.
+  if (get("entry") && !get("opportunities")) upgradeTwoStepForm();
+
+  function upgradeTwoStepForm() {
+    const main = form.closest(".campaign-request");
+    const fields = get("request-fields");
+    const review = get("request-review");
+    const send = get("send-request");
+    const terms = get("terms");
+    const label = (id) => form.querySelector('label[for="' + id + '"]');
+    window.campaignTexts.placeholder = label("request-name").textContent;
+    form.insertAdjacentHTML(
+      "beforebegin",
+      `
+      <fieldset id="opportunities" hidden>
+        <legend></legend><div id="entry-list"></div>
+      </fieldset>
+      <div class="request-layout">
+        <article class="request-preview" id="preview" hidden>
+          <div class="request-photo">
+            <i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i>
+            <img id="preview-image" alt="" hidden>
+          </div>
+          <div class="request-summary">
+            <div class="preview-goal"><span></span></div>
+          </div>
+        </article>
+      </div>`,
+    );
+    get("opportunities").querySelector("legend").textContent = t("select");
+    const summary = get("preview").querySelector(".request-summary");
+    summary.prepend(
+      main.querySelector(".campaign-kicker"),
+      get("review-name"),
+      get("review-entry"),
+      get("review-message"),
+    );
+    summary.querySelector("span").textContent =
+      label("request-goal").textContent.trim();
+    summary.querySelector(".preview-goal").append(get("review-goal"));
+    summary.append(get("review-privacy"));
+    label("entry").remove();
+    get("entry").remove();
+    get("request-goal").insertAdjacentHTML(
+      "beforebegin",
+      '<div id="goal-options"></div>',
+    );
+    get("goal-limit").insertAdjacentHTML(
+      "afterend",
+      '<span id="goal-error" class="text-danger" aria-live="polite"></span>',
+    );
+    get("request-goal").setAttribute(
+      "aria-describedby",
+      "goal-limit goal-error",
+    );
+    const note = review.querySelector("p");
+    note.className = "request-note";
+    const warning = document.createElement("strong");
+    warning.textContent = ar
+      ? "بعد الإرسال لن تتمكن من تعديل بيانات الحملة."
+      : "You cannot edit your campaign after submitting it.";
+    note.append(warning);
+    get("agree").required = true;
+    const agreement = get("agree").parentElement;
+    agreement.className = "request-check";
+    send.className = "btn btn-primary w-100";
+    send.textContent = ar ? "إرسال للجمعية للمراجعة" : "Send for review";
+    const group = document.createElement("fieldset");
+    group.id = "request-fields";
+    group.append(
+      ...fields.children,
+      note,
+      agreement,
+      get("request-error"),
+      send,
+    );
+    form.replaceChildren(group);
+    form.classList.remove("campaign-panel");
+    get("preview").after(form);
+    const body = document.createElement("div");
+    body.className = "request-terms";
+    const close = terms.querySelector("form");
+    terms.removeChild(close);
+    body.append(...terms.childNodes);
+    terms.append(body, close);
+  }
+
   const title = get("request-name");
   const message = get("request-message");
   const showName = get("show-name");
