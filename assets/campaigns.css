@@ -423,35 +423,190 @@ body:has(.ngo-campaign) [data-quick-donation] {
   height: 80px;
 }
 .campaign-request[data-stage="edit"] .request-summary {
+  display: flex;
+  flex-direction: column-reverse;
   padding: 10px 14px;
 }
 .campaign-request[data-stage="edit"]
   .request-summary
   > :not(.campaign-kicker, #review-entry),
-.campaign-request[data-stage="review"] #opportunities {
+.campaign-request[data-stage="edit"] .campaign-panel,
+.campaign-request[data-stage="review"] :is(#opportunities, #review-message),
+.campaign-request #consent-error:empty,
+.campaign-request #request-error:empty {
   display: none;
-}
-.campaign-request[data-stage="review"] .request-preview .request-photo {
-  height: clamp(135px, 34vw, 185px);
 }
 .campaign-request[data-stage] h1 {
-  font-size: clamp(21px, 4vw, 27px);
+  font-size: clamp(22px, 4vw, 27px);
+  margin-block: 4px 14px;
 }
-.campaign-request[data-stage] summary {
-  cursor: pointer;
+.campaign-request[data-stage="edit"] .request-steps {
+  margin-bottom: 16px;
+}
+.campaign-request .dedications {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 9px;
+}
+.campaign-request .dedications button {
+  background: white;
+  border: 1px solid #dce1ea;
+  border-radius: 12px;
+  min-height: 46px;
+  padding: 8px;
+  color: inherit;
+  font-weight: 500;
+}
+.campaign-request .dedications button[aria-pressed="true"] {
   color: var(--primaryColor);
-  padding: 12px 0;
-}
-.campaign-request[data-stage] #request-error:empty {
-  display: none;
-}
-.campaign-request[data-stage] #request-fields .visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
+  border-color: currentColor;
+  background: color-mix(in srgb, var(--primaryColor) 7%, white);
 }
 .campaign-request[data-stage] #request-fields button[type="submit"] {
   margin-top: 16px;
+}
+.campaign-request[data-stage] #review-entry {
+  font-size: 16px;
+  font-weight: 600;
+}
+.campaign-request[data-stage] .request-preview .request-photo {
+  height: clamp(135px, 32vw, 210px);
+}
+.campaign-request[data-stage="edit"] #preview .request-photo {
+  height: 86px;
+}
+.campaign-request[data-stage] .request-note {
+  font-size: 14px;
+  color: #495567;
+  margin: 12px 0;
+  background: none;
+  padding: 0;
+}
+.campaign-request[data-stage] #review-privacy {
+  font-size: 14px;
+  color: #465267;
+  margin-block: 6px;
+}
+.campaign-request[data-stage] #review-name {
+  font-size: 22px;
+}
+.campaign-request #preview .campaign-panel {
+  box-shadow: none;
+  padding: 16px 18px;
+  border: 0;
+  border-top: 1px solid #eef0f4;
+  border-radius: 0;
+}
+.campaign-request #preview .progress-product {
+  margin: 10px 0 14px;
+  padding: 12px 16px;
+  font-size: 14px;
+}
+.campaign-request #preview progress {
+  height: 9px;
+  margin: 8px 0;
+}
+.campaign-request #preview .campaign-panel button:disabled {
+  opacity: 0.65;
+}
+.campaign-request #preview label {
+  margin-top: 12px;
+  font-size: 14px;
+}
+.campaign-request #preview #request-message {
+  min-height: 68px;
+}
+.campaign-request[data-stage="sent"] #my-campaigns {
+  margin: 0 0 20px;
+}
+.campaign-request[data-stage="sent"] .request-preview {
+  display: block;
+}
+.campaign-request .pending-badge {
+  position: absolute;
+  inset-block-start: 12px;
+  inset-inline-start: 12px;
+  padding: 5px 12px;
+  background: #fff2ce;
+  color: #745206;
+  font-weight: 600;
+  border-radius: 22px;
+  font-size: 13px;
+}
+.campaign-request #agree[aria-invalid="true"] {
+  outline: 2px solid #bd2943;
+}
+.campaign-request[data-stage] #request-status {
+  margin-block: 10px;
+}
+.campaign-request[data-stage="edit"] .request-summary small {
+  margin: 0;
+}
+@media (min-width: 950px) {
+  .campaign-request[data-stage="review"],
+  .campaign-request[data-stage="sent"] {
+    max-width: 1020px;
+  }
+  .campaign-request[data-stage="review"] #preview,
+  .campaign-request[data-stage="sent"] #preview {
+    display: grid;
+    grid-template-columns: 1.18fr 1fr;
+    grid-template-rows: auto 1fr;
+  }
+  .campaign-request #preview .campaign-panel {
+    grid-column: 2;
+    grid-row: 1/3;
+    align-self: start;
+    border-top: 0;
+    padding: 26px;
+  }
+  .campaign-request #preview .request-photo {
+    margin: 16px 16px 0;
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .campaign-request[data-stage="edit"] #preview .request-photo {
+    margin: 0;
+  }
+}
+@media (max-width: 799px) {
+  body:has(.campaign-request[data-stage="review"]) {
+    overflow: hidden;
+  }
+  .campaign-request[data-stage="review"] {
+    position: fixed;
+    inset: 0 0 calc(68px + env(safe-area-inset-bottom));
+    z-index: 1040;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    width: 100%;
+    margin: 0;
+    border-radius: 0;
+    padding-bottom: 24px;
+  }
+  .campaign-request[data-stage="review"]:has(#request-message:focus) {
+    bottom: 0;
+    scroll-padding-bottom: 35dvh;
+  }
+  .campaign-request[data-stage="review"] .send-dock {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 1020;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    background: white;
+    box-shadow: 0 -4px 18px #13244512;
+  }
+  .campaign-request[data-stage="review"] #request-fields #send-request {
+    margin: 0;
+  }
+  .campaign-request[data-stage="review"]:has(#request-message:focus)
+    .send-dock {
+    position: static;
+    padding: 14px 0 0;
+    box-shadow: none;
+  }
+  .campaign-request[data-stage="review"]
+    :is(#agree, #request-message, #read-terms) {
+    scroll-margin-bottom: 100px;
+  }
 }
