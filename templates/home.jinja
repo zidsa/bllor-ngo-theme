@@ -1,5 +1,12 @@
 {% extends "layout.jinja" %}
 
+{% block top_links %}
+    {% if safeget(store, 'settings.checkout.is_supporter_campaigns_enabled', false) %}
+        <link rel="stylesheet" href="{{ 'campaign-actions.css' | asset_url }}">
+        <script defer src="{{ 'campaign-home.js' | asset_url }}"></script>
+    {% endif %}
+{% endblock %}
+
 {% block content %}
     <h1 class="d-none">{{ store.name | e }}</h1>
     {% set home_sections %}{% template_components %}{% endset %}
