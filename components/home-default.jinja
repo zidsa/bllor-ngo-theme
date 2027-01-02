@@ -64,6 +64,7 @@
                 cards.forEach(function (card) { row.appendChild(document.importNode(card, true)); });
                 block.querySelector("[data-home-latest-cards]").appendChild(row);
                 block.classList.remove("d-none");
+                document.dispatchEvent(new Event("bllor:latest-ready"));
                 if (window.bllorInitDonationWindows) window.bllorInitDonationWindows(block);
                 if (window.bllorInitLicences) window.bllorInitLicences(block);
             })

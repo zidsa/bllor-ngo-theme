@@ -3,10 +3,12 @@
 {% block content %}
     {% set query = session.query_params.get('q') %}
     <div class="container">
-        <div class="page-content">
+        {% set show_create = not query and safeget(store, 'settings.checkout.is_supporter_campaigns_enabled', false) %}
+        <div class="page-content{% if show_create %} campaign-heading{% endif %}">
             {% with title = (_('Search results for "%s"') | format(query)) if query else _('All donation opportunities'), crumbs = [] %}
                 {% include 'components/breadcrumb.jinja' %}
             {% endwith %}
+            {% if show_create %}{% include 'components/campaigns/create.jinja' %}{% endif %}
         </div>
     </div>
     {% with items = products %}

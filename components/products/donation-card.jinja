@@ -47,7 +47,6 @@
             </div>
         {% endif %}
         <div data-donation-form>
-            {% include 'components/campaigns/entry.jinja' %}
             {% if can_donate and not is_complete %}
                 {% if is_item %}
                     {% include 'components/products/units-picker.jinja' %}
@@ -83,8 +82,8 @@
                         <button class="btn btn-link" type="button" data-donation-gift="{{ product.id }}" data-input="#{{ input_id }}" aria-label="{{ _('Gift the donation') }}" title="{{ _('Gift the donation') }}"><i class="icon-svg icon-gift"></i></button>
                     {% endif %}
                 {% endif %}
-                {% with share_url = product_url, share_name = product.name %}
-                    {% include 'components/products/share.jinja' %}
+                {% with campaign_card = true, share_url = product_url, share_name = product.name %}
+                    {% include 'components/campaigns/entry.jinja' %}
                 {% endwith %}
             </div>
         </div>
