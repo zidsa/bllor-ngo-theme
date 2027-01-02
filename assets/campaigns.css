@@ -645,9 +645,7 @@ body:has(.ngo-campaign) [data-quick-donation] {
   .campaign-request[data-stage="review"] .request-layout {
     flex-grow: 1;
   }
-  .campaign-request[data-stage="review"] #campaign-form {
-    margin-top: auto;
-  }
+
   .campaign-request[data-stage="review"] .send-dock {
     position: fixed;
     inset: auto 0 0;
@@ -661,5 +659,226 @@ body:has(.ngo-campaign) [data-quick-donation] {
   }
   .campaign-request[data-stage="review"] #agree {
     scroll-margin-bottom: 100px;
+  }
+}
+.campaign-request[data-stage] .campaign-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.campaign-request[data-stage] .campaign-title-row h1 {
+  margin: 0;
+}
+.campaign-request[data-stage="review"] .request-steps {
+  margin-bottom: 14px;
+}
+.campaign-request .edit-campaign {
+  font-size: 15px;
+  min-height: 42px;
+  padding-inline: 18px;
+}
+.campaign-request .edit-campaign::before {
+  content: "";
+  display: inline-block;
+  width: 15px;
+  height: 15px;
+  margin-inline-end: 7px;
+  vertical-align: middle;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M3 21l5-1L21 7a2 2 0 0 0-4-4L4 16zM14 6l4 4'/%3E%3C/svg%3E")
+    center/contain no-repeat;
+}
+.campaign-request[data-stage] label small {
+  font-weight: 400;
+  color: #64748b;
+  font-size: 14px;
+  display: inline;
+  margin-inline-start: 5px;
+}
+.campaign-request .goal-field {
+  display: flex;
+  align-items: center;
+  border: 1px solid #d9e0e9;
+  border-radius: 12px;
+  padding-inline-end: 14px;
+  gap: 8px;
+}
+.campaign-request .goal-field #request-goal {
+  border: 0;
+  margin: 0;
+  min-width: 0;
+}
+.campaign-request #goal-unit {
+  white-space: nowrap;
+  color: #526278;
+}
+.campaign-request[data-stage] .form-control {
+  border-color: #d9e0e9;
+  border-radius: 12px !important;
+  padding-inline: 15px;
+  font-size: 16px;
+}
+.campaign-request[data-stage] .form-control:focus,
+.campaign-request .goal-field:focus-within {
+  border-color: var(--primaryColor);
+}
+.campaign-request[data-stage] #preview {
+  overflow: hidden;
+  border-color: #e1e6ed;
+  box-shadow: 0 10px 36px #153c6610;
+}
+.campaign-request #preview #preview-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.campaign-request .live-label {
+  display: none;
+}
+.campaign-request[data-stage] #review-message {
+  line-height: 1.8;
+  color: #465974;
+  overflow-wrap: anywhere;
+}
+.campaign-request[data-stage] #campaign-form button.btn-primary {
+  min-height: 50px;
+  font-weight: bold;
+}
+.campaign-confirmed {
+  position: fixed;
+  inset-block-start: calc(18px + env(safe-area-inset-top));
+  inset-inline-start: 16px;
+  max-width: calc(100% - 32px);
+  z-index: 1050;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  background: white;
+  border: 1px solid #cce6db;
+  color: #154536;
+  box-shadow: 0 8px 28px #13244525;
+  border-radius: 14px;
+  padding: 14px 18px;
+  font-weight: bold;
+}
+.campaign-confirmed::before {
+  content: "✓";
+  background: #128151;
+  color: white;
+  border-radius: 50%;
+  width: 24px;
+  line-height: 24px;
+  text-align: center;
+}
+@media (min-width: 960px) {
+  .campaign-request[data-stage="edit"] {
+    max-width: 1080px;
+    padding: 22px;
+    margin: 34px auto 48px;
+  }
+  .campaign-request[data-stage="edit"] .request-steps,
+  .campaign-request[data-stage="edit"] .campaign-title-row {
+    width: calc((100% - 64px) * 0.525);
+  }
+  .campaign-request[data-stage="edit"] .request-layout:has(form:not([hidden])) {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 64px;
+    align-items: start;
+  }
+  .campaign-request[data-stage="edit"] #campaign-form {
+    grid-area: 1/1;
+    min-width: 0;
+  }
+  .campaign-request[data-stage="edit"] #preview:not([hidden]) {
+    grid-area: 1/2;
+    display: block;
+    background: white;
+    position: relative;
+    top: auto;
+    border-radius: 22px;
+  }
+  .campaign-request[data-stage="edit"] #preview .request-photo {
+    height: 253px;
+    margin: 0;
+    width: 100%;
+    border-radius: 0;
+  }
+  .campaign-request[data-stage="edit"] #preview .request-summary {
+    display: flex;
+    flex-direction: column;
+    padding: 22px 26px;
+    gap: 6px;
+  }
+  .campaign-request[data-stage="edit"]
+    #preview
+    .request-summary
+    :is(#review-name, #review-privacy, #review-message:not(:empty)) {
+    display: block;
+    margin: 0;
+  }
+  .campaign-request[data-stage="edit"] #review-name {
+    font-size: 24px;
+    overflow-wrap: anywhere;
+  }
+  .campaign-request[data-stage="edit"] #review-entry {
+    order: -1;
+    color: var(--primaryColor);
+    font-size: 14px;
+  }
+  .campaign-request[data-stage="edit"] #preview #review-privacy {
+    font-size: 14px;
+    color: #64758b;
+  }
+  .campaign-request[data-stage="edit"] #preview .campaign-kicker {
+    display: none;
+  }
+  .campaign-request[data-stage="edit"] #preview .preview-goal {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 12px;
+  }
+  .campaign-request[data-stage="edit"] .live-label {
+    display: block;
+    position: absolute;
+    top: 16px;
+    inset-inline-start: 16px;
+    background: white;
+    border-radius: 40px;
+    padding: 5px 14px;
+    font-weight: bold;
+    font-size: 13px;
+  }
+}
+@media (max-width: 959px) {
+  .campaign-request[data-stage="edit"] {
+    margin: 6px auto;
+    width: 100%;
+    padding: 18px;
+  }
+  .campaign-request[data-stage="edit"] #preview {
+    padding: 9px;
+    grid-template-columns: 88px 1fr;
+    box-shadow: none;
+  }
+  .campaign-request[data-stage="edit"]:has(#opportunities:not([hidden]))
+    #preview {
+    display: none;
+  }
+  .campaign-request[data-stage="edit"] #preview .request-photo {
+    width: 88px;
+    height: 68px;
+    margin: 0;
+    min-height: 0;
+    border-radius: 11px;
+    overflow: hidden;
+  }
+  .campaign-request[data-stage="edit"] .request-layout:has(form:not([hidden])) {
+    gap: 4px;
+  }
+  .campaign-request[data-stage] #request-fields label {
+    margin-top: 14px;
   }
 }
