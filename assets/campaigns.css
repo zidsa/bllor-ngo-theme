@@ -746,32 +746,6 @@ body:has(.ngo-campaign) [data-quick-donation] {
   min-height: 50px;
   font-weight: bold;
 }
-.campaign-confirmed {
-  position: fixed;
-  inset-block-start: calc(18px + env(safe-area-inset-top));
-  inset-inline-start: 16px;
-  max-width: calc(100% - 32px);
-  z-index: 1050;
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  background: white;
-  border: 1px solid #cce6db;
-  color: #154536;
-  box-shadow: 0 8px 28px #13244525;
-  border-radius: 14px;
-  padding: 14px 18px;
-  font-weight: bold;
-}
-.campaign-confirmed::before {
-  content: "✓";
-  background: #128151;
-  color: white;
-  border-radius: 50%;
-  width: 24px;
-  line-height: 24px;
-  text-align: center;
-}
 @media (min-width: 960px) {
   .campaign-request[data-stage="edit"] {
     max-width: 1080px;

@@ -544,15 +544,21 @@
           // A private browser can block storage without blocking navigation.
         }
       }
-      const notice = document.createElement("div");
-      notice.className = "campaign-confirmed";
-      notice.setAttribute("role", "status");
-      document.body.append(notice);
-      notice.textContent = tr(
-        "وصل طلبك للجمعية للمراجعة",
+      const confirmation = tr(
+        "أُرسل طلب الحملة إلى الجمعية للمراجعة",
         "Your campaign was sent for review",
       );
-      window.setTimeout(() => location.replace(destination), 1600);
+      // Notification failures must never turn a confirmed submission into a retry.
+      window.setTimeout(() => location.replace(destination), 2200);
+      try {
+        if (window.zid?.toaster?.showSuccess) {
+          window.zid.toaster.showSuccess(confirmation);
+        } else {
+          window.bllorCart.toast(confirmation);
+        }
+      } catch {
+        status.textContent = confirmation;
+      }
     } catch {
       error.textContent = t("unconfirmed");
       get("my-campaigns").hidden = false;
